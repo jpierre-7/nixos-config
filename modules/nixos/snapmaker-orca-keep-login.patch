@@ -1,0 +1,35 @@
+--- a/src/slic3r/GUI/Widgets/WebView.cpp
++++ b/src/slic3r/GUI/Widgets/WebView.cpp
+@@ -44,6 +44,12 @@
+ 						      GError                    **error);
+ WEBKIT_API void
+ webkit_javascript_result_unref              (WebKitJavascriptResult *js_result);
++struct WebKitWebsiteDataManager;
++struct WebKitCookieManager;
++WEBKIT_API WebKitWebsiteDataManager *webkit_web_view_get_website_data_manager(WebKitWebView *web_view);
++WEBKIT_API WebKitCookieManager *webkit_website_data_manager_get_cookie_manager(WebKitWebsiteDataManager *manager);
++// The last argument is WebKitCookiePersistentStorage; 1 is WEBKIT_COOKIE_PERSISTENT_STORAGE_SQLITE.
++WEBKIT_API void webkit_cookie_manager_set_persistent_storage(WebKitCookieManager *cookie_manager, const gchar *filename, int storage);
+ }
+ #endif
+ 
+@@ -293,6 +299,19 @@
+         webView->RegisterHandler(wxSharedPtr<wxWebViewHandler>(new wxWebViewFSHandler("memory")));
+ #endif
+         webView->Create(parent, wxID_ANY, url2, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE);
++#if defined(__linux__)
++        // WebKitGTK keeps cookies in memory unless told where to save them, so
++        // the id.snapmaker.com session died with the app and every launch asked
++        // for a new login code. WebView2 and WKWebView save cookies on their own.
++        // All views share one data manager, so set it once.
++        static std::once_flag s_cookie_storage_once;
++        std::call_once(s_cookie_storage_once, [webView]() {
++            gchar *path = g_build_filename(g_get_user_data_dir(), "snapmaker-orca", "cookies.sqlite", nullptr);
++            auto *manager = webkit_web_view_get_website_data_manager((WebKitWebView *) webView->GetNativeBackend());
++            webkit_cookie_manager_set_persistent_storage(webkit_website_data_manager_get_cookie_manager(manager), path, 1);
++            g_free(path);
++        });
++#endif
+         webView->SetUserAgent(wxString::Format("SM-Slicer/v%s (%s) Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)", SLIC3R_VERSION,
+                                                Slic3r::GUI::wxGetApp().dark_mode() ? "dark" : "light"));
+ #endif
