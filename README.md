@@ -1358,6 +1358,10 @@ isn't a named Pango weight (like 250) makes it throw while holding a lock, and
 the window freezes the next time you add an action or a state. The patch rounds
 the weight to the nearest named one. Drop it once upstream fixes `set_weight`.
 
+`anydesk` stays on stable with a new source hash: AnyDesk replaced its 8.1.0
+download under the same URL, so stable's hash fails on any machine that doesn't
+already have it. Unstable has the new hash; drop the override once stable does.
+
 ## How the Arch setup maps
 
 Packages from the old `packages/pacman.txt` map to nixpkgs packages or NixOS /
