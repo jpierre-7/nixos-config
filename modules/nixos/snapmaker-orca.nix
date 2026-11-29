@@ -10,7 +10,14 @@
     # The workaround forces Mesa's zink to dodge NVIDIA's EGL. Both hosts are
     # AMD/Intel on Mesa already, so use the native driver.
     package =
-      inputs.snapmaker-orca.packages.${pkgs.stdenv.hostPlatform.system}.snapmaker-orca.override
-        { withNvidiaGLWorkaround = false; };
+      (inputs.snapmaker-orca.packages.${pkgs.stdenv.hostPlatform.system}.snapmaker-orca.override {
+        withNvidiaGLWorkaround = false;
+      }).overrideAttrs
+        (old: {
+          # Save the webview's cookies, so the Snapmaker account login (and the
+          # cloud printers bound to it) lasts across restarts instead of asking
+          # for an email code every launch. Details in the patch.
+          patches = (old.patches or [ ]) ++ [ ./snapmaker-orca-keep-login.patch ];
+        });
   };
 }

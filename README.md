@@ -1172,6 +1172,12 @@ rebuild, and each one after its input moves, compiles it locally for a long
 while. Settings and printer profiles live in `~/.config/Snapmaker_Orca`, not
 here.
 
+The app keeps its account token only in memory. A patch
+(`modules/nixos/snapmaker-orca-keep-login.patch`) has its webview save cookies
+to `~/.local/share/snapmaker-orca/cookies.sqlite`, so after a restart,
+clicking Login signs you in again without an email code. Delete that file to
+forget the account.
+
 ### Steam
 
 Steam comes from nixpkgs' NixOS module (`programs.steam`,
