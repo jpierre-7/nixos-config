@@ -33,6 +33,9 @@ in
     libfido2 # Teams runs its fido2-* tools from PATH (see config.json below)
     vesktop
 
+    # Spotify's own Linux build (unfree), repackaged by nixpkgs.
+    spotify
+
     # File manager; niri floats it (config.kdl). Trash and mounts need gvfs (desktop.nix).
     nautilus
 
