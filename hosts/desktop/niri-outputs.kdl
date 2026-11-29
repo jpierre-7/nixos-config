@@ -1,8 +1,17 @@
-// Outputs for the desktop: one 5120x1440 ultrawide.
+// Outputs for the desktop: the 5120x1440 ultrawide, and a 1080p LG to its right.
+// Both are on the RX 9070 XT; the motherboard's HDMI is dead while a card is in,
+// because the firmware turns the CPU's graphics off.
 // Linked to ~/.config/niri/host.kdl by hosts/desktop/default.nix.
 output "DP-3" {
     mode "5120x1440@119.988"
     scale 1
     transform "normal"
     position x=0 y=0
+}
+
+output "HDMI-A-1" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "normal"
+    position x=5120 y=0
 }
