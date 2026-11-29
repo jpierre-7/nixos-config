@@ -264,16 +264,16 @@ These need an account or a login, so they can't be declared:
 - rbw (Bitwarden for qutebrowser): `rbw config set email <your Bitwarden email>`,
   then `rbw login`. The email stays out of the repo (see
   [qutebrowser](#qutebrowser)).
-- Wake-on-LAN (desktop): in the firmware setup (Del at boot), set these on the
-  Advanced tab, top level:
-  - "Wake On LAN" → Enabled.
-  - "Auto Power On" → Power On. After a power cut the NIC stays dead until
-    the machine has been switched on once, so without it `wake-desktop` times
-    out.
+- Wake-on-LAN (desktop): in the firmware setup (Del at boot, F6 for Advanced
+  Mode), set these under Advanced → ACPI Configuration:
+  - "PCIE Devices Power On" → Enabled. The onboard NIC sits on PCIe.
+  - "Restore on AC/Power Loss" → Power On. After a power cut the NIC stays dead
+    until the machine has been switched on once, so without it `wake-desktop`
+    times out.
+  - "Deep Sleep" → Disabled. It cuts power to the NIC.
 
-  That's the GMKtec M5 Plus (AMI BIOS); it has no ErP option. On other boards
-  the names differ ("Power On By PCI-E", "Restore on AC Power Loss"), and ErP
-  / deep sleep must be off, because it cuts power to the NIC. See
+  That's the ASRock B850M-C. On other boards the names differ ("Wake On LAN",
+  "Power On By PCI-E", ErP). See
   [Waking the desktop](#waking-the-desktop) for the router side.
 
 ## Everyday use
