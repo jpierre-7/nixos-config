@@ -577,6 +577,23 @@ because its config hasn't changed. The router's copy wraps the restart in
 in `/root/19-tailscale-iface.orig`. A firmware upgrade can put the original
 back, so check that line after upgrading.
 
+The router's local domain must stay `lan` (OpenWrt's default), not the
+tailnet's `<tailnet>.ts.net`. The router gives that domain to every machine on
+the LAN, and systemd-resolved then sends tailnet names like `laptop` to the
+router as well as to Tailscale's DNS. The router answers "no such name", and
+every so often that answer wins and is cached for 5 minutes:
+lan-clip, Lan Mouse's lock sync and `ssh john@pi` lose the other machine until
+it expires. `resolvectl status` shows the domain on each link. To check and fix
+it on the router:
+
+```sh
+uci show dhcp | grep '\.domain='     # should be 'lan'
+uci set dhcp.@dnsmasq[0].domain=lan && uci commit dhcp && /etc/init.d/dnsmasq restart
+```
+
+Each machine takes the new domain when its DHCP lease renews; reconnect the
+network to take it at once.
+
 ### Sharing the mouse and keyboard
 
 [Lan Mouse](https://github.com/feschber/lan-mouse) moves the cursor between the
