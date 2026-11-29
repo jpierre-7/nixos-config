@@ -22,6 +22,7 @@
     unzip
     wget
     wl-clipboard
+    caligula # TUI for writing ISOs to USB drives; asks for sudo itself
 
     # Git hooks: pre-commit runs each repo's .pre-commit-config.yaml. gitleaks
     # is installed here so repos can use the `gitleaks-system` hook instead of
