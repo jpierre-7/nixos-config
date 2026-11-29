@@ -1,0 +1,66 @@
+diff --git a/src/slic3r/GUI/GLCanvas3D.cpp b/src/slic3r/GUI/GLCanvas3D.cpp
+index d08ddd2..d253a82 100644
+--- a/src/slic3r/GUI/GLCanvas3D.cpp
++++ b/src/slic3r/GUI/GLCanvas3D.cpp
+@@ -2126,6 +2126,13 @@ void GLCanvas3D::render(bool only_init)
+     m_render_stats.increment_fps_counter();
+ }
+ 
++bool GLCanvas3D::_set_shown_canvas_current()
++{
++    // Called before GL work outside render(), where another library's GL context (e.g. WebKitGTK's) can be current.
++    // Inside render(), the shown canvas is the one already bound.
++    return wxGetApp().plater()->get_current_canvas3D()->_set_current();
++}
++
+ void GLCanvas3D::render_thumbnail(ThumbnailData &         thumbnail_data,
+                                   unsigned int            w,
+                                   unsigned int            h,
+@@ -2145,6 +2152,9 @@ void GLCanvas3D::render_thumbnail(ThumbnailData& thumbnail_data, unsigned int w,
+                                   bool                      for_picking,
+                                   bool                      ban_light)
+ {
++    if (!_set_shown_canvas_current())
++        return;
++
+     GLShaderProgram* shader = nullptr;
+     if (for_picking)
+         shader = wxGetApp().get_shader("flat");
+@@ -2910,6 +2920,7 @@ void GLCanvas3D::load_shells(const Print& print, bool force_previewing)
+ {
+     if (m_initialized)
+     {
++        _set_shown_canvas_current();
+         m_gcode_viewer.load_shells(print, m_initialized, force_previewing);
+         m_gcode_viewer.update_shells_color_by_extruder(m_config);
+     }
+@@ -2926,6 +2937,8 @@ void GLCanvas3D::load_gcode_preview(const GCodeProcessorResult& gcode_result, co
+     PartPlate* plate = partplate_list.get_curr_plate();
+     const std::vector<BoundingBoxf3>& exclude_bounding_box = plate->get_exclude_areas();
+ 
++    _set_shown_canvas_current();
++
+     //BBS: init is called in GLCanvas3D.render()
+     //when load gcode directly, it is too late
+     m_gcode_viewer.init(wxGetApp().get_mode(), wxGetApp().preset_bundle);
+diff --git a/src/slic3r/GUI/GLCanvas3D.hpp b/src/slic3r/GUI/GLCanvas3D.hpp
+index e6c321f..2fe6994 100644
+--- a/src/slic3r/GUI/GLCanvas3D.hpp
++++ b/src/slic3r/GUI/GLCanvas3D.hpp
+@@ -762,7 +762,7 @@ public:
+     //BBS
+     GCodeViewer& get_gcode_viewer() { return m_gcode_viewer; }
+     void init_gcode_viewer(ConfigOptionMode mode, Slic3r::PresetBundle* preset_bundle) { m_gcode_viewer.init(mode, preset_bundle); }
+-    void reset_gcode_toolpaths() { m_gcode_viewer.reset(); }
++    void reset_gcode_toolpaths() { _set_shown_canvas_current(); m_gcode_viewer.reset(); }
+     const GCodeViewer::SequentialView& get_gcode_sequential_view() const { return m_gcode_viewer.get_sequential_view(); }
+     void update_gcode_sequential_view_current(unsigned int first, unsigned int last) { m_gcode_viewer.update_sequential_view_current(first, last); }
+ 
+@@ -1150,6 +1150,7 @@ private:
+     bool _init_collapse_toolbar();
+ 
+     bool _set_current();
++    bool _set_shown_canvas_current();
+     void _resize(unsigned int w, unsigned int h);
+ 
+     //BBS: add part plate related logic
