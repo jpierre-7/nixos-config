@@ -193,8 +193,7 @@ The steps are the same for both machines. Every command reads the machine from
 
    You should get the Limine menu, then the login screen, then niri.
    If the machine starts something else instead, open the firmware setup
-   (usually F2 or Del at power-on) and make Limine the first boot option. The
-   desktop's firmware ignored boot-order changes made from Linux.
+   (usually F2 or Del at power-on) and make Limine the first boot option.
 
 7. **Commit the hardware configuration** after logging in, so the next install
    of this machine has it. `gh auth login` also sets up git to push over HTTPS.
