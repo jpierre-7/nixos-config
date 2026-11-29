@@ -3,6 +3,8 @@
 // because the firmware turns the CPU's graphics off.
 // Linked to ~/.config/niri/host.kdl by hosts/desktop/default.nix.
 output "DP-3" {
+    // Without this niri focuses whichever output it finds first, which was the LG.
+    focus-at-startup
     mode "5120x1440@119.988"
     scale 1
     transform "normal"
