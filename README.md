@@ -193,8 +193,7 @@ The steps are the same for both machines. Every command reads the machine from
 
    You should get the Limine menu, then the login screen, then niri.
    If the machine starts something else instead, open the firmware setup
-   (usually F2 or Del at power-on) and make Limine the first boot option. The
-   desktop's firmware ignored boot-order changes made from Linux.
+   (usually F2 or Del at power-on) and make Limine the first boot option.
 
 7. **Commit the hardware configuration** after logging in, so the next install
    of this machine has it. `gh auth login` also sets up git to push over HTTPS.
@@ -265,16 +264,16 @@ These need an account or a login, so they can't be declared:
 - rbw (Bitwarden for qutebrowser): `rbw config set email <your Bitwarden email>`,
   then `rbw login`. The email stays out of the repo (see
   [qutebrowser](#qutebrowser)).
-- Wake-on-LAN (desktop): in the firmware setup (Del at boot), set these on the
-  Advanced tab, top level:
-  - "Wake On LAN" → Enabled.
-  - "Auto Power On" → Power On. After a power cut the NIC stays dead until
-    the machine has been switched on once, so without it `wake-desktop` times
-    out.
+- Wake-on-LAN (desktop): in the firmware setup (Del at boot, F6 for Advanced
+  Mode), set these under Advanced → ACPI Configuration:
+  - "PCIE Devices Power On" → Enabled. The onboard NIC sits on PCIe.
+  - "Restore on AC/Power Loss" → Power On. After a power cut the NIC stays dead
+    until the machine has been switched on once, so without it `wake-desktop`
+    times out.
+  - "Deep Sleep" → Disabled. It cuts power to the NIC.
 
-  That's the GMKtec M5 Plus (AMI BIOS); it has no ErP option. On other boards
-  the names differ ("Power On By PCI-E", "Restore on AC Power Loss"), and ErP
-  / deep sleep must be off, because it cuts power to the NIC. See
+  That's the ASRock B850M-C. On other boards the names differ ("Wake On LAN",
+  "Power On By PCI-E", ErP). See
   [Waking the desktop](#waking-the-desktop) for the router side.
 
 ## Everyday use
@@ -296,7 +295,7 @@ The fish abbreviation `nrs` expands to the first line.
 |---|---|
 | `Mod+Shift+1` to `9` | Sends the focused window to that workspace on the current monitor |
 | `Mod+Shift+0` | Sends the focused window to the LG monitor (desktop, HDMI) |
-| ``Mod+Shift+` `` | Sends the focused window to the ultrawide (desktop, DP-1) |
+| ``Mod+Shift+` `` | Sends the focused window to the ultrawide (desktop, DP-3) |
 
 You stay where you are. Focus doesn't follow the window. `Mod+Ctrl+1` to `9`
 move the whole column and take focus along. `Mod+Shift+/` lists every bind.
@@ -1357,6 +1356,10 @@ release includes the fix (commit `7da6ae4`).
 isn't a named Pango weight (like 250) makes it throw while holding a lock, and
 the window freezes the next time you add an action or a state. The patch rounds
 the weight to the nearest named one. Drop it once upstream fixes `set_weight`.
+
+`anydesk` stays on stable with a new source hash: AnyDesk replaced its 8.1.0
+download under the same URL, so stable's hash fails on any machine that doesn't
+already have it. Unstable has the new hash; drop the override once stable does.
 
 ## How the Arch setup maps
 

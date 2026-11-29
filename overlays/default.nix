@@ -54,6 +54,17 @@ in
     '';
   });
 
+  # AnyDesk re-uploaded its 8.1.0 tarball under the same URL (Nov 3 2026), so
+  # stable's hash no longer matches and a machine without it in its store can't
+  # build. Unfree, so it's never in the binary cache. Unstable already carries
+  # this hash; drop the override once the stable pin has it too.
+  anydesk = prev.anydesk.overrideAttrs (old: {
+    src = final.fetchurl {
+      inherit (old.src) urls;
+      hash = "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=";
+    };
+  });
+
   # Ships several times a week; stable lags months behind. Its wrapper puts
   # alsa-lib (voice mode) on LD_LIBRARY_PATH, and every command Claude runs
   # inherits it. Unstable's alsa-lib needs a newer glibc than stable's tools, so

@@ -8,7 +8,7 @@ release_bind = [ "KeyLeftCtrl", "KeyRightCtrl" ]
 
 # Certificate of the desktop, see "Sharing the mouse and keyboard" in the README.
 [authorized_fingerprints]
-"5b:86:f7:62:59:5b:38:0a:77:24:00:db:80:1b:6c:b0:76:b4:ad:ce:80:1d:d1:91:21:90:fa:81:c8:9d:3d:eb" = "desktop"
+"a9:71:89:38:f1:02:df:cd:dd:3d:e3:62:8f:8c:01:e5:f8:57:32:42:c5:95:36:8f:f4:54:fa:db:ec:8e:b2:12" = "desktop"
 
 [[clients]]
 position = "top"
