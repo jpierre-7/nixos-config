@@ -1,6 +1,6 @@
 // Outputs for the desktop: one 5120x1440 ultrawide.
 // Linked to ~/.config/niri/host.kdl by hosts/desktop/default.nix.
-output "DP-1" {
+output "DP-3" {
     mode "5120x1440@119.988"
     scale 1
     transform "normal"
