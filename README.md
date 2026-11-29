@@ -1164,10 +1164,11 @@ mods work on it with no extra setup. Set up in `hosts/desktop/default.nix`.
 
 ### Snapmaker Orca
 
-Snapmaker's slicer for the U1 (`snapmaker-orca`). nixpkgs has no package for it, so it comes from the
+Snapmaker's slicer for the U1 (`snapmaker-orca`), on the desktop only. nixpkgs has no package for it, so it comes from the
 [nix-snapmaker-orca](https://github.com/chrstnwhlrt/nix-snapmaker-orca) flake,
 which builds Snapmaker's source against nixpkgs-unstable
-(`modules/nixos/snapmaker-orca.nix`). No binary cache has it: the first
+(`modules/nixos/snapmaker-orca.nix`, imported by `hosts/desktop/default.nix`).
+No binary cache has it, which is why the laptop doesn't get it: the first
 rebuild, and each one after its input moves, compiles it locally for a long
 while. Settings and printer profiles live in `~/.config/Snapmaker_Orca`, not
 here.
