@@ -27,10 +27,6 @@ let
 in
 {
   home.packages = with pkgs; [
-    # Widevine as on Arch. No proprietaryCodecs: nixpkgs' chromium-codecs-ffmpeg-extra
-    # lags Vivaldi and it fails to start (undefined av_* symbol). Without it, Vivaldi
-    # downloads matching codecs into ~/.local/lib/vivaldi on first run, as on Arch.
-    (vivaldi.override { enableWidevine = true; })
     signal-desktop
     slack
     teams-for-linux # unofficial client; Microsoft has no native Linux app
