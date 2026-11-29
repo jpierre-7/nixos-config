@@ -3,7 +3,12 @@
 # without vendor drivers. See the README if this machine ever needs NVIDIA's.
 { pkgs, ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    # The printer's slicer. Desktop only: it compiles from source for a long
+    # while, which the laptop doesn't need to sit through.
+    ../../modules/nixos/snapmaker-orca.nix
+  ];
 
   # Niri's config.kdl ends with `include optional=true "host.kdl"`; this fills it
   # with the desktop's monitor layout.

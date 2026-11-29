@@ -14,7 +14,6 @@
     ./nix-ld.nix
     ./nix.nix
     ./printing.nix
-    ./snapmaker-orca.nix
     ./steam.nix
     ./secrets.nix
     ./users.nix
