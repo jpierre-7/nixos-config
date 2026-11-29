@@ -260,7 +260,6 @@ These need an account or a login, so they can't be declared:
   in `config/nvim/lazy-lock.json`. `:Lazy update` and `:Lazy sync` (`U`/`S` in
   its window) move past them; commit the lock file after updating on purpose,
   or `:Lazy restore` to go back.
-- Vivaldi downloads its media codecs on first start; restart it when it asks.
 - rbw (Bitwarden for qutebrowser): `rbw config set email <your Bitwarden email>`,
   then `rbw login`. The email stays out of the repo (see
   [qutebrowser](#qutebrowser)).
