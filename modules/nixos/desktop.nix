@@ -57,4 +57,10 @@
   # Run Electron/Chromium apps (Vesktop, Slack, Teams, VS Code, Signal) as native
   # Wayland clients instead of through XWayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # Qt apps (qutebrowser) drew their own Windows-XP-looking file dialog: niri
+  # isn't a desktop Qt knows, so it used the generic theme with no native
+  # dialogs. This theme (qtbase ships it) opens the portal's GTK file chooser
+  # instead, the same dark one GTK and Electron apps get.
+  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
 }
