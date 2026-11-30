@@ -297,6 +297,19 @@ Home Manager is part of the system build, so this updates your dotfiles too.
 Use `nixos-rebuild boot` instead of `switch` to apply on the next reboot.
 The fish abbreviation `nrs` expands to the first line.
 
+### Apps at login
+
+Niri starts a few apps on fixed workspaces (top of `config/niri/config.kdl`):
+
+| Workspace | Apps |
+|---|---|
+| 1 `web` | qutebrowser, two windows |
+| 2 `agents` | Herdr desktop app |
+| 3 `chat` | Vesktop, Slack |
+
+These three named workspaces always exist, even when empty. Only windows that
+open in niri's first 60 seconds go there; later ones open where you are.
+
 ### Sending windows elsewhere
 
 | Keys | Does |
