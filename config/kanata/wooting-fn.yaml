@@ -1,0 +1,10 @@
+# The desktop's Wooting 60HE Fn layer, for the keymap viewer (pkgs/kanata-keymap/).
+# It lives on the keyboard, set in Wootility, below kanata: kanata only sees
+# what it sends. Copy a Wootility change here by hand. Rows follow the board,
+# with Fn (held) bottom right; a blank string is a key Fn leaves unassigned.
+wooting-fn:
+  - ["`", F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, Del]
+  - [Prt Sc, Home, ↑, End, Pg Up, "", "", "", Ins, P1, P2, P3, P4, ""]
+  - ["", ←, ↓, →, Pg Dn, "", "", Prev, Play, Next, Light -, Light +, Cycle]
+  - [L-Shift, "", "", "", "", "", "", Mute, Vol-, Vol+, ↑, R-Shift]
+  - [L-Ctrl, Key Lock, L-Alt, Spacebar, ←, ↓, →, {t: Fn, type: held}]

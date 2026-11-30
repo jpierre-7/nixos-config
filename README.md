@@ -371,7 +371,8 @@ list as `move-pane-left-or-send-to-nvim` rather than `user-defined-3`.
 **Mod+Ctrl+Slash** toggles a drawing of the kanata keymap in a small floating
 window. Number keys (or `h`/`l`) switch layers. `/` searches every layer by
 legend or kbd action (`esc`, `@hra`, `Super`), Enter jumps to the next layer
-with a hit, Esc clears the search or closes the window.
+with a hit, Esc clears the search or closes the window. The last layer,
+`wooting-fn`, is the desktop Wooting's Fn layer (see [Wooting keyboard](#wooting-keyboard)).
 
 A path unit redraws it with [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
 whenever `config/kanata/keymap.kbd` or `config/kanata/keymap-drawer.yaml` is
@@ -1186,6 +1187,11 @@ changes actuation points and rapid trigger. Profiles live on the keyboard, not
 in this repo. Wootility runs through XWayland because its window never shows on
 native Wayland. Kanata grabs the Wooting like any other keyboard, so home-row
 mods work on it with no extra setup. Set up in `hosts/desktop/default.nix`.
+
+Its Fn layer (media keys, arrows, F-keys) runs on the keyboard, below kanata,
+so `keymap.kbd` doesn't have it. The keymap viewer shows it as `wooting-fn`,
+copied by hand from Wootility into `config/kanata/wooting-fn.yaml`: change it
+there too when you change it in Wootility.
 
 ### Snapmaker Orca
 
