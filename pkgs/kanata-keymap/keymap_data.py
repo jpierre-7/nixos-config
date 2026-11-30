@@ -75,8 +75,9 @@ def join(kbd_text, parsed):
     """Each layer's keys, by position: keymap-drawer's legends plus the kbd action behind them.
 
     A key a layer leaves unmapped falls through to defsrc, so it's named by its defsrc key and
-    marked inherited. A layer keymap.kbd doesn't define (the Wooting's Fn layer) inherits nothing. A key whose action holds a layer, directly or through an alias, is marked
-    held on that layer: keymap-drawer only sees a layer-while-held written in the layer itself.
+    marked inherited. A layer keymap.kbd doesn't define (the Wooting's Fn layer) inherits nothing.
+    A key whose action holds a layer, directly or through an alias, is marked held on that layer:
+    keymap-drawer only sees a layer-while-held written in the layer itself.
     """
     src, kbd_layers, aliases = _kbd(kbd_text)
     pos_of = {name: CANON.index(RENAME.get(name, name)) for name in src}
