@@ -399,6 +399,12 @@
               touch $out
             '';
 
+        # config/qutebrowser/bookmarksync.py: the bookmark merge keeps both machines' changes.
+        bookmarksync = pkgs.runCommand "bookmarksync-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          python3 ${./config/qutebrowser/bookmarksync.py}
+          touch $out
+        '';
+
         # pkgs/repeat/: a replay's argv comes back exactly, with no shell in between.
         repeat = pkgs.callPackage ./pkgs/repeat/tests.nix { };
 

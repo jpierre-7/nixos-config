@@ -253,7 +253,16 @@ These need an account or a login, so they can't be declared:
   rewrites `settings.json`, review the diff.
 - Syncthing: open http://127.0.0.1:8384 and pair the two machines (device IDs
   are per machine). Don't share `~/nixos-config` there; git keeps it in sync
-  (see [Everyday use](#everyday-use)).
+  (see [Everyday use](#everyday-use)). Accept the Bookmarks folder
+  (`~/.config/qutebrowser/bookmarks`) before you first open qutebrowser, or
+  delete the empty `bookmarks/urls` it creates: when both machines have a
+  `urls`, the newer one wins, and the full list ends up in a
+  `urls.sync-conflict-*` file. Then, in the folder's Edit → File Versioning,
+  pick Simple File Versioning (keep 10), so a replaced list stays in
+  `bookmarks/.stversions/`. qutebrowser can be open on both machines: each
+  save merges in the other machine's changes
+  (`config/qutebrowser/bookmarksync.py`), though a bookmark added there shows
+  up here only after your next bookmark change or a restart.
 - Lan Mouse: trust each machine's certificate on the other one (see
   [Sharing the mouse and keyboard](#sharing-the-mouse-and-keyboard)).
 - Open `nvim` once and let lazy.nvim install plugins. It installs the commits
