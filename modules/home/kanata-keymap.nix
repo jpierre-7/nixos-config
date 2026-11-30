@@ -35,6 +35,7 @@ in
     Path.PathChanged = [
       "${keymapDir}/keymap.kbd"
       "${keymapDir}/keymap-drawer.yaml"
+      "${keymapDir}/wooting-fn.yaml"
     ];
     Install.WantedBy = [ "default.target" ];
   };

@@ -408,8 +408,9 @@
         # pkgs/repeat/: a replay's argv comes back exactly, with no shell in between.
         repeat = pkgs.callPackage ./pkgs/repeat/tests.nix { };
 
-        # pkgs/kanata-keymap/: keymap-drawer draws config/kanata/keymap.kbd, and every key the
-        # base layer maps carries its kbd action, so the viewer's search finds it.
+        # pkgs/kanata-keymap/: keymap-drawer draws config/kanata/keymap.kbd plus the Wooting's Fn
+        # layer (config/kanata/wooting-fn.yaml), and every key the base layer maps carries its kbd
+        # action, so the viewer's search finds it.
         kanata-keymap =
           pkgs.runCommand "kanata-keymap-check"
             {
@@ -423,12 +424,16 @@
               mkdir kanata
               cp ${./config/kanata/keymap.kbd} kanata/keymap.kbd
               cp ${./config/kanata/keymap-drawer.yaml} kanata/keymap-drawer.yaml
+              cp ${./config/kanata/wooting-fn.yaml} kanata/wooting-fn.yaml
               kanata-keymap-render kanata
               grep -q '<svg' $TMPDIR/kanata-keymap/keymap.svg
               jq -e '.layers[] | select(.name == "base") | [.keys[] | select(.raw != "")]
                 | any(.src == "a" and .raw == "@hra" and .h == "Super")' $TMPDIR/kanata-keymap/keymap.json
               # The passthrough chord's switch alias has its legend, not its raw form.
-              jq -e '[.layers[].keys[] | select(.src == "esc")] | all(.t == "Esc")' $TMPDIR/kanata-keymap/keymap.json
+              jq -e '[.layers[] | select(.name != "wooting-fn") | .keys[] | select(.src == "esc")] | all(.t == "Esc")' $TMPDIR/kanata-keymap/keymap.json
+              # The Wooting's Fn layer keeps its own legends: nothing falls through to defsrc.
+              jq -e '.layers[] | select(.name == "wooting-fn") | (.keys | length) == 61 and all(.keys[]; .inherited | not)
+                and any(.keys[]; .t == "Fn" and .held)' $TMPDIR/kanata-keymap/keymap.json
               touch $out
             '';
       };

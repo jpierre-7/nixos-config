@@ -75,7 +75,7 @@ def join(kbd_text, parsed):
     """Each layer's keys, by position: keymap-drawer's legends plus the kbd action behind them.
 
     A key a layer leaves unmapped falls through to defsrc, so it's named by its defsrc key and
-    marked inherited. A key whose action holds a layer, directly or through an alias, is marked
+    marked inherited. A layer keymap.kbd doesn't define (the Wooting's Fn layer) inherits nothing. A key whose action holds a layer, directly or through an alias, is marked
     held on that layer: keymap-drawer only sees a layer-while-held written in the layer itself.
     """
     src, kbd_layers, aliases = _kbd(kbd_text)
@@ -100,7 +100,7 @@ def join(kbd_text, parsed):
             sname = name_at.get(pos, CANON[pos])
             raw = mapped.get(sname, "")
             held = leg.get("type") == "held" or pos in holds.get(lname, ())
-            inherited = not raw and not held
+            inherited = lname in kbd_layers and not raw and not held
             tap = sname if inherited else str(leg.get("t", ""))
             words = [tap, leg.get("s", ""), leg.get("h", ""), raw]
             if raw.startswith("@"):
@@ -132,8 +132,13 @@ def render(keymap_dir):
         yml = Path(tmp) / "keymap.yaml"
         svg = Path(tmp) / "keymap.svg"
         subprocess.run([DRAWER, "-c", config, "parse", "-k", kbd, "-o", yml], check=True)
+        parsed = yaml.safe_load(yml.read_text())
+        # Layers the keyboard itself holds, after kanata's, one flat list each like the parsed ones.
+        hardware = yaml.safe_load((keymap_dir / "wooting-fn.yaml").read_text())
+        parsed["layers"].update((name, sum(rows, [])) for name, rows in hardware.items())
+        yml.write_text(yaml.safe_dump(parsed, allow_unicode=True))
         subprocess.run([DRAWER, "-c", config, "draw", "-j", LAYOUT, yml, "-o", svg], check=True)
-        data = join(kbd_text, yaml.safe_load(yml.read_text()))
+        data = join(kbd_text, parsed)
         CACHE.mkdir(parents=True, exist_ok=True)
         _write(CACHE / "keymap.svg", svg.read_bytes())
         _write(CACHE / "keymap.json", json.dumps(data).encode())
