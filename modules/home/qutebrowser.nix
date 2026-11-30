@@ -187,6 +187,10 @@ in
       # host with no override reads as unset, so config-cycle starts at the
       # first value, and true first would make the first press do nothing.
       ",uw" = "config-cycle -u *://{url:host}/* colors.webpage.darkmode.enabled false true ;; reload";
+      # Passkey logins (Microsoft's "Face, fingerprint, PIN or security key")
+      # stall here: QtWebEngine never hands qutebrowser the prompt, so it can't
+      # be shown or cancelled. Chrome can do them.
+      ",c" = "spawn ${lib.getExe config.programs.google-chrome.package} {url}";
     };
 
     searchEngines = {

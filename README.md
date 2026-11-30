@@ -702,6 +702,7 @@ filter (not on `file://`). Binds added on top of the defaults:
 | `,ut` | tab column always shown, or only while switching |
 | `,ud` | dark mode on/off everywhere, until restart |
 | `,uw` | dark mode on/off for this site, kept across restarts |
+| `,c` | open this page in Chrome (for passkey logins, which stall here) |
 
 **Bitwarden.** [qutewarden](https://github.com/HefKer/qutewarden) fills from
 the vault through `rbw`. It matches Items by URI, not by name. The picker is
