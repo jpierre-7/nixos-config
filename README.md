@@ -1251,7 +1251,7 @@ and back in), then restart Vesktop.
 - **Mod+G** (`sound-pick`): picks a sound in Vicinae, newest first, and plays
   it to the call and to you. A new pick stops the one playing.
 - **Mod+Ctrl+G** (`sound-stop`): stops it.
-- `sound-volume CALL [YOU]`: sets both volumes in percent (default 20/20),
+- `sound-volume CALL [YOU]`: sets both volumes in percent (default 100/20),
   with no rebuild. Bare, it prints them.
 
 Left out of the port: the meme pictures, the Klipy GIF key, repeat-to-stack,

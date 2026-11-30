@@ -47,7 +47,8 @@ let
   '';
   # sound-volume writes "<call %> <you %>" here and sound-pick reads it on every pick; per machine, as mics differ.
   volumeFile = ''"''${XDG_CONFIG_HOME:-$HOME/.config}/soundboard/volume"'';
-  defaultVolume = "20 20";
+  # Call at full: the voice beside it gets +12 dB (modules/nixos/audio.nix), so 20% buried the sounds.
+  defaultVolume = "100 20";
 
   soundAdd = writeShellApplication {
     name = "sound-add";
