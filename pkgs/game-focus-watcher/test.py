@@ -24,11 +24,24 @@ class FakeConnection(watcher.KanataConnection):
         self.track("hrm")
         self.sent = []
         self.held = None
+        self.deferred = None
 
     def send(self, message):
         self.sent.append(message)
         if "ChangeLayer" in message:
-            self.layer_change(message["ChangeLayer"]["new"], self.held)
+            if self.deferred is not None:
+                self.deferred.append(message["ChangeLayer"]["new"])
+            else:
+                self.layer_change(message["ChangeLayer"]["new"], self.held)
+
+    def answer_late(self):
+        """Hold kanata's answers until flush(), as when niri sends two events at once."""
+        self.deferred = []
+
+    def flush(self):
+        deferred, self.deferred = self.deferred, None
+        for layer in deferred:
+            self.layer_change(layer, self.held)
 
     def hold(self, layer):
         """Press (a layer) or release (None) a layer key, as kanata reports it."""
@@ -93,6 +106,16 @@ class Test(unittest.TestCase):
         self.w.update(focus(1))
         self.w.update(focus(2))
         self.assertEqual(self.k.current, "game")
+        self.w.update(focus(0))
+        self.assertEqual(self.k.current, "hrm")
+
+    def test_refocus_before_kanata_answers_restores_original(self):
+        # niri sent unfocus and focus in one instant; the game layer stuck after.
+        self.w.update(focus(2))
+        self.k.answer_late()
+        self.w.update(focus(0))
+        self.w.update(focus(2))
+        self.k.flush()
         self.w.update(focus(0))
         self.assertEqual(self.k.current, "hrm")
 
