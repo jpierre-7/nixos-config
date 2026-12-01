@@ -303,12 +303,13 @@ Niri starts a few apps on fixed workspaces (top of `config/niri/config.kdl`):
 
 | Workspace | Apps |
 |---|---|
-| 1 `web` | qutebrowser, two windows |
+| 1 `web` | qutebrowser, two windows: sessions `personal` and `naaic` |
 | 2 `agents` | Herdr desktop app |
 | 3 `chat` | Vesktop, Slack |
 
-These three named workspaces always exist, even when empty. Only windows that
-open in niri's first 60 seconds go there; later ones open where you are.
+These three named workspaces always exist, even when empty; on the desktop
+they're on the ultrawide (DP-3). Only windows that open in niri's first 60
+seconds go there; later ones open where you are.
 
 ### Sending windows elsewhere
 

@@ -5,13 +5,16 @@ spawn-at-startup "vicinae" "server"
 // Login apps, each on its own workspace. Named workspaces always exist and sit
 // first on the output in this order, so Mod+1..3 still reach them. The window
 // rules match only at-startup (niri's first 60 s), so later windows of these
-// apps open where you are.
-workspace "web"
-workspace "agents"
-workspace "chat"
-// One instance, two windows: a second `qutebrowser` would race the first for
-// its IPC socket.
-spawn-at-startup "qutebrowser" ":open -w"
+// apps open where you are. open-on-output: without it they go to the output
+// niri adds first, which on the desktop is the LG, not the ultrawide. No DP-3
+// (laptop) means they open on the focused output instead.
+workspace "web" { open-on-output "DP-3"; }
+workspace "agents" { open-on-output "DP-3"; }
+workspace "chat" { open-on-output "DP-3"; }
+// One instance, two windows, one per session: a second `qutebrowser` would race
+// the first for its IPC socket. -r restores the first session instead of
+// opening a start-page window; :session-load adds the second as a new window.
+spawn-at-startup "qutebrowser" "-r" "personal" ":session-load naaic"
 spawn-at-startup "herdr-app"
 spawn-at-startup "vesktop"
 spawn-at-startup "slack"
