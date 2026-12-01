@@ -29,6 +29,17 @@ let
       "steam_app_.*"
       "game"
     ]
+    # Terraria and tModLoader run natively, not under Proton, so they carry no
+    # steam_app_ id. tModLoader shows up as the bare .NET host; no other .NET
+    # GUI app runs here, so "dotnet" means tModLoader.
+    [
+      "Terraria(\\.bin\\.x86_64)?"
+      "game"
+    ]
+    [
+      "dotnet"
+      "game"
+    ]
   ];
   # Layers a key only holds on (layer-while-held), never saved as the layer to
   # restore: restored with ChangeLayer, a held layer stays on after the key is
