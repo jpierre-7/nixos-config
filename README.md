@@ -1240,7 +1240,7 @@ every keyboard, and back to the layer it had before when focus leaves:
 | Layer | For | What it is |
 |---|---|---|
 | `passthrough` | osu! (`osu!`, `steam_app_0`) | every key stock, no tap-hold, so timing is exact; Caps stays Escape |
-| `game` | Steam games (`steam_app_*`) | passthrough plus arrows on `/` (up), Right Alt (left), Right Super and Menu (down), Right Ctrl (right) |
+| `game` | Steam games (`steam_app_*`), Terraria (`Terraria`), tModLoader (`dotnet`) | passthrough plus arrows on `/` (up), Right Alt (left), Right Super and Menu (down), Right Ctrl (right) |
 
 **Both Shifts + Esc** toggles passthrough by hand, for anything the watcher
 doesn't know. Only the physical Shift keys count, not the home-row ones.

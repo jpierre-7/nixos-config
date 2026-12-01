@@ -36,6 +36,12 @@ in
     # Spotify's own Linux build (unfree), repackaged by nixpkgs.
     spotify
 
+    # Proton's official GUI. It adds WireGuard connections through
+    # NetworkManager (networking.nix) and keeps its login in gnome-keyring
+    # (desktop.nix). Tailscale's "client" routing already sets loose
+    # reverse-path filtering, which the VPN's return traffic needs.
+    proton-vpn
+
     # File manager; niri floats it (config.kdl). Trash and mounts need gvfs (desktop.nix).
     nautilus
 
