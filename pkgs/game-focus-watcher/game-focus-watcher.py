@@ -71,6 +71,9 @@ class KanataConnection:
     def restore(self):
         if self.saved is not None:
             self.change_layer(self.saved)
+            # Not left to kanata's echo: a game focused before it arrives would
+            # save the game layer as the one to restore, for good.
+            self.base = self.saved
             self.saved = None
 
     def greeted(self, layer):
