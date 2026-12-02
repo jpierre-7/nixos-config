@@ -6,7 +6,7 @@ Run: nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (
 Re-running with the same --name updates the path and keeps the appid
 (so the Proton prefix in steamapps/compatdata/<appid> stays valid).
 """
-import argparse, glob, os, shutil, tempfile, zlib
+import argparse, glob, os, shutil, subprocess, tempfile, zlib
 import vdf
 
 
@@ -44,6 +44,7 @@ def add(exe, name, root, user=None, tool="proton_experimental"):
     with open(shortcuts, "wb") as f:
         vdf.binary_dump(data, f)
 
+    shutil.copy2(config, config + ".bak")  # Steam's whole client config: keep a way back
     with open(config) as f:
         cfg = vdf.load(f, mapper=vdf.VDFDict)
     s = cfg["InstallConfigStore"]["Software"]["Valve"]["Steam"]
@@ -94,5 +95,8 @@ if __name__ == "__main__":
     else:
         if not (a.exe and a.name):
             p.error("EXE and --name are required")
+        # Steam rewrites both files on exit, which would drop these changes.
+        if subprocess.run(["pgrep", "-x", "steam"], capture_output=True).returncode == 0:
+            raise SystemExit("Steam is running: close it first (steam -shutdown)")
         appid, sc = add(a.exe, a.name, a.steam_root, a.user, a.tool)
         print(f"ok appid {appid} -> {sc}")
