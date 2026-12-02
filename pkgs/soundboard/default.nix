@@ -165,9 +165,12 @@ let
         # Inside the lock, so two quick picks can't both survive.
         stop_all
         # Once into the soundboard mic for the call and once to the default output for you; 9>&- so pw-play doesn't hold the lock.
-        pw-play --volume "$(awk -v p="$vcall" 'BEGIN { print p / 100 }')" --target ${lib.escapeShellArg sink} "$1" 9>&- &
+        # restore-props off: WirePlumber otherwise gives pw-play the volume it saved for the Music role (a music
+        # app turned down once left it at -49 dB), so --volume alone sets the level.
+        noRestore='{ state.restore-props = false }'
+        pw-play -P "$noRestore" --volume "$(awk -v p="$vcall" 'BEGIN { print p / 100 }')" --target ${lib.escapeShellArg sink} "$1" 9>&- &
         call=$!
-        pw-play --volume "$(awk -v p="$vyou" 'BEGIN { print p / 100 }')" "$1" 9>&- &
+        pw-play -P "$noRestore" --volume "$(awk -v p="$vyou" 'BEGIN { print p / 100 }')" "$1" 9>&- &
         echo "$call $!" >${pids}
         exec 9>&-
         repeat record sound-pick --play "$1"
