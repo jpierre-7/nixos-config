@@ -1262,9 +1262,11 @@ A soundboard with no app, ported from
 [HefKer/nixos-config](https://github.com/HefKer/nixos-config#memes)
 (`pkgs/soundboard/`, `modules/home/soundboard.nix`). Sounds play into a
 PipeWire "Soundboard mic" that carries your voice too, so set Vesktop's input
-device to **Soundboard mic** once (Settings → Voice & Video). Its own noise
-filter can stay off: the mic already goes through DeepFilterNet and a +12 dB
-boost (`modules/nixos/audio.nix`) before it reaches the soundboard mic.
+device to **Soundboard mic** once (Settings → Voice & Video), and its Input
+Profile to **Studio**. Voice Isolation, Discord's Krisp filter, treats the
+sounds as noise and suppresses them. Studio loses nothing: the mic already
+goes through DeepFilterNet and a +12 dB boost (`modules/nixos/audio.nix`)
+before it reaches the soundboard mic.
 PipeWire reads that config only when it starts, so after the rebuild that
 adds or changes it, run
 `systemctl --user restart pipewire pipewire-pulse wireplumber` (or log out
