@@ -12,4 +12,6 @@ in
   "wake-desktop.age".publicKeys = all;
   # backlog's project list (pkgs/backlog/), decrypted by backlog itself, not at activation.
   "backlog-projects.age".publicKeys = all;
+  # TypeSafe (Jev) API key, exported as TYPESAFE_API_KEY by modules/nixos/secrets.nix.
+  "typesafe-api-key.age".publicKeys = all;
 }
