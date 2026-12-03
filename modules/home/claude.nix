@@ -87,6 +87,10 @@ in
   # destructive git commands. Its jq and shfmt (which parses each command, so
   # quoted text doesn't count) are pinned here, so they can't go missing.
   #
+  # claude-model-router: the Claude hook that moves a subagent to sonnet or
+  # haiku when Jev (TypeSafe) reads its task as clearly easy. Reads the key from
+  # TYPESAFE_API_KEY or /run/agenix (modules/nixos/secrets.nix).
+  #
   # claude-paste-preview: the pasted-image-preview mod runs it from PATH to
   # thumbnail the clipboard image a Ctrl+V just attached.
   #
@@ -108,6 +112,16 @@ in
         shfmt
       ];
       text = builtins.readFile ../../config/claude/block-dangerous-git.sh;
+    })
+    (pkgs.writeShellApplication {
+      name = "claude-model-router";
+      runtimeInputs = with pkgs; [
+        coreutils
+        curl
+        gnugrep
+        jq
+      ];
+      text = builtins.readFile ../../config/claude/model-router.sh;
     })
     (pkgs.writeShellApplication {
       name = "claude-session-diff";

@@ -334,6 +334,45 @@
               touch $out
             '';
 
+        # The model router's table, with Jev's answers given (no network in a check).
+        model-router =
+          pkgs.runCommand "model-router-check"
+            {
+              nativeBuildInputs = [
+                pkgs.gnugrep
+                pkgs.jq
+              ];
+            }
+            ''
+              failed=0
+              expect() {
+                want=$1
+                reply=$(jq -n --arg t "$2" --arg m "$3" \
+                  '{tool_input: ({subagent_type: $t, description: "d", prompt: "p"} + (if $m == "" then {} else {model: $m} end))}' \
+                  | MODEL_ROUTER_ANSWERS=$4 HOME=$TMPDIR bash -euo pipefail ${./config/claude/model-router.sh})
+                got=unchanged
+                if [ -n "$reply" ]; then
+                  got=$(jq -r .hookSpecificOutput.updatedInput.model <<<"$reply")
+                  jq -e '.hookSpecificOutput.updatedInput | .prompt == "p" and .subagent_type == $t' --arg t "$2" <<<"$reply" >/dev/null || got="lost input"
+                fi
+                if [ "$got" = "$want" ]; then echo "ok    $got $2 $4"; else echo "FAIL  $got $2 $4 (want $want)"; failed=1; fi
+              }
+              easy_lookup='{"lookup":0.9,"hard":0.1,"risky":0.1}'
+              easy_edit='{"lookup":0.1,"hard":0.1,"risky":0.1}'
+              expect haiku Explore "" "$easy_lookup"
+              expect haiku "" "" "$easy_lookup"
+              expect sonnet general-purpose "" "$easy_edit"
+              expect unchanged general-purpose "" '{"lookup":0.9,"hard":0.8,"risky":0.1}'
+              expect unchanged general-purpose "" '{"lookup":0.1,"hard":0.1,"risky":0.8}'
+              expect unchanged general-purpose "" '{"lookup":0.1,"hard":0.5,"risky":0.1}'
+              expect unchanged general-purpose "" '{"lookup":0.5,"hard":0.1,"risky":0.5}'
+              expect unchanged general-purpose opus "$easy_edit"
+              expect unchanged pstack:poteto-agent "" "$easy_edit"
+              expect unchanged fork "" "$easy_edit"
+              [ "$failed" = 0 ]
+              touch $out
+            '';
+
         # bind-palette's readers against the real configs: each scope it can read
         # here gives rows, and every niri row it would run is a `niri msg action`
         # niri accepts, flags included; every pattern in the ignore file compiles and the
