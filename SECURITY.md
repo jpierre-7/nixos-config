@@ -43,6 +43,10 @@ on line 2. If it's ever lost, the login is in the router's admin panel, and
 the MAC is the one in the router's DHCP lease for `desktop`. `ip link` on the
 desktop lists more than one wired port, so match it against the lease.
 
+`typesafe-api-key.age` is the TypeSafe (Jev) API key, one line, exported to every
+fish shell as `TYPESAFE_API_KEY`. If it's ever lost, make a new key in the
+TypeSafe console (console.typesafe.ai) and encrypt that.
+
 # Leak checks
 
 - **Before a commit:** gitleaks and nixfmt run as a pre-commit hook. Run
