@@ -63,6 +63,15 @@ in
 
   programs.calibre.enable = true;
 
+  # Game library for downloaded Windows games (Playnite is Windows-only).
+  # Lutris finds the Protons Steam installed (steamapps/common/Proton*) by
+  # itself, but runs them only through umu-run, so umu comes from nixpkgs
+  # instead of the copy Lutris downloads. 32-bit drivers come from steam.nix.
+  programs.lutris = {
+    enable = true;
+    extraPackages = [ pkgs.umu-launcher ];
+  };
+
   # Backup browser; qutebrowser is the default (qutebrowser.nix).
   programs.google-chrome.enable = true;
 
