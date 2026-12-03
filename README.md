@@ -1238,6 +1238,17 @@ drivers games need and the udev rules for Steam's controllers. Proton is
 Steam's own: turn it on under Settings → Compatibility. Games and settings live
 in `~/.local/share/Steam`, not here.
 
+### Lutris
+
+Lutris (`programs.lutris`, `modules/home/apps.nix`) is the library for
+Windows games that don't come from Steam, in place of Playnite, which is
+Windows-only. It lists the Proton versions Steam installed as Wine versions
+and runs them through `umu-run` (nixpkgs' `umu-launcher`). To add a game:
+**+** → Add locally installed game, runner Wine, then pick a Proton under the
+game's Runner options → Wine version. To show Steam games too: Preferences →
+Sources → Steam, on. Lutris's own settings and games live in
+`~/.config/lutris` and `~/.local/share/lutris`, not here.
+
 ### Game layers
 
 Home-row mods delay letters to decide tap or hold, which breaks timing in
