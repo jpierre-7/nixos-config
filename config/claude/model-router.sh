@@ -55,8 +55,10 @@ else
         criteria: {true: "The agent handles secrets, deletes or migrates data, changes permissions, or pushes to a shared system.",
                    false: "A mistake stays local and is easy to see and undo, such as a wrong search result or a draft edit."}}
     }}' <<<"$input")
+  # Key and prompt go through a pipe and stdin, not curl's arguments, which any local process can read.
   if ! reply=$(curl -sS --fail-with-body --max-time 8 https://api.typesafe.ai/v1/systemone \
-    -H "Authorization: Bearer $key" -H 'Content-Type: application/json' -d "$request" 2>&1) ||
+    -H @<(printf 'Authorization: Bearer %s\n' "$key") -H 'Content-Type: application/json' \
+    --data-binary @- <<<"$request" 2>&1) ||
     ! answers=$(jq -ce '.answers | {lookup: .lookup.noul, hard: .hard.noul, risky: .risky.noul}' <<<"$reply" 2>/dev/null); then
     # A failed call is not an answer: leave the model alone and say why.
     echo "model-router: Jev call failed, model unchanged: ${reply:0:200}" >&2
