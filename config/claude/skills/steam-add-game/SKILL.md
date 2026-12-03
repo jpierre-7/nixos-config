@@ -11,7 +11,7 @@ Never run the game's .exe, .bat, or setup files: archives from third-party sites
 `$SCRATCH` below is your session scratchpad folder.
 `py` below means `nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (p: [p.vdf])' -c python3 -I`.
 
-If the user gives an extracted folder, skip to step 4.
+If the user gives an extracted folder, set `S` to it and skip to step 4.
 
 ## 1. Read the archive
 
@@ -27,7 +27,7 @@ If the user gives an extracted folder, skip to step 4.
 
 ## 2. Extract
 
-Extract into a new staging folder on the same disk as Steam, so the move in step 4 is instant. Run it in the background (a 30 GB archive takes about 10 minutes).
+Extract into a new staging folder on the same disk as Steam, so the move in step 5 is instant. Run it in the background (a 30 GB archive takes about 10 minutes).
 
 ```sh
 S=~/.local/share/Steam/steamapps/common/.staging-NAME
@@ -41,7 +41,16 @@ Do both checks. Do not report success until both pass:
 - The 7-Zip output ends with `Everything is Ok` (7-Zip checks the CRC of each file).
 - File count matches the archive list: `(cd "$S" && find . -type f | sed 's|^\./||' | sort) | comm -23 $SCRATCH/arch.txt - ` prints nothing.
 
-## 4. Find the game folder and exe
+## 4. Security scan
+
+Spawn a `general-purpose` Agent in the foreground. Its prompt is the full text of `security-scan.md` in this skill's folder, then `TARGET: <path of $S>` and, when there is one, `ARCHIVE: <path>`.
+
+The report's first line is the verdict:
+
+- `VERDICT: CLEAN`: go on to step 5.
+- `VERDICT: SUSPICIOUS` or `VERDICT: MALICIOUS`: stop here. Keep the staging folder and the archive, add nothing to Steam, show the user the findings, and ask what to do.
+
+## 5. Find the game folder and exe
 
 - `find "$S" -iname '*.exe'`. The game folder is the folder that holds the main exe.
   If the main exe sits at the top of `$S`, the game folder is `$S` itself: rename it to the game name instead of moving a subfolder.
@@ -49,11 +58,11 @@ Do both checks. Do not report success until both pass:
 - Move the game folder to `~/.local/share/Steam/steamapps/common/<GameFolder>`. Stop if that path already exists.
 - List what remains in staging (usually a readme, a `.url`, a `.bat`), then delete the staging folder.
 
-## 5. Delete the archive
+## 6. Delete the archive
 
-Only after step 3 passed: `rm -v ARCHIVE`.
+Only after steps 3 and 4 passed: `rm -v ARCHIVE`.
 
-## 6. Add to Steam with Proton
+## 7. Add to Steam with Proton
 
 Steam rewrites its config files on exit, so close it before you edit them:
 
@@ -67,7 +76,7 @@ setsid nohup steam -silent >/dev/null 2>&1 < /dev/null &
 - The script adds the shortcut and maps its appid to `proton_experimental` (change with `--tool`; see `steamapps/common/Proton*` for installed versions). If more than one Steam user exists, it asks for `--user`.
 - Running it again with the same `--name` updates the path and keeps the appid. The appid also names the Proton prefix (`steamapps/compatdata/<appid>`), so keeping it keeps saves and settings.
 
-## 7. Confirm Steam kept the changes
+## 8. Confirm Steam kept the changes
 
 After Steam is up again (`pgrep -x steamwebhelper`, then wait about 10 s):
 
@@ -78,4 +87,4 @@ grep -A2 '"APPID"' ~/.local/share/Steam/config/config.vdf
 
 ## Report
 
-Lead with: the game is in the Steam library, set to Proton, and the user clicks Play. Then the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game.
+Lead with: the game is in the Steam library, set to Proton, and the user clicks Play. Then the scan verdict and any crack components it named, the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game.
