@@ -91,10 +91,11 @@ The Lutris entry starts the game through its Steam shortcut, so Steam's Proton p
 
 ```sh
 python3 -I ~/.claude/skills/steam-add-game/scripts/add_to_lutris.py --name "GAME NAME" --appid APPID --dir GAME_FOLDER
-lutris -l -o -j | grep -A3 '"name": "GAME NAME"'
+lutris -l -o -j | grep -A3 '"slug": "SLUG"'
 ```
 
 - `APPID` is the number `add_to_steam.py` printed in step 7.
+- `SLUG` is what the script prints after `ok`. Search by slug: Lutris's JSON escapes ™ and ® in names.
 - If `pga.db` is missing, ask the user to open Lutris once, then run the script again.
 - Lutris reads its database at start, so an open Lutris shows the game after a restart.
 
