@@ -91,6 +91,9 @@ in
   # haiku when Jev (TypeSafe) reads its task as clearly easy. Reads the key from
   # TYPESAFE_API_KEY or /run/agenix (modules/nixos/secrets.nix).
   #
+  # claude-needs-you: the Claude Stop hook that sends a desktop notification
+  # when Jev reads Claude's last message as waiting on you. Same key as above.
+  #
   # claude-paste-preview: the pasted-image-preview mod runs it from PATH to
   # thumbnail the clipboard image a Ctrl+V just attached.
   #
@@ -122,6 +125,17 @@ in
         jq
       ];
       text = builtins.readFile ../../config/claude/model-router.sh;
+    })
+    (pkgs.writeShellApplication {
+      name = "claude-needs-you";
+      runtimeInputs = with pkgs; [
+        coreutils
+        curl
+        gnugrep
+        jq
+        libnotify
+      ];
+      text = builtins.readFile ../../config/claude/needs-you.sh;
     })
     (pkgs.writeShellApplication {
       name = "claude-session-diff";

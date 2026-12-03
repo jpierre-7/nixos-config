@@ -84,6 +84,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-needs-you",
+            "async": true
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
