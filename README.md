@@ -844,6 +844,12 @@ updates it (read the diff first; mods are unsandboxed code that runs programs).
 Its HP/SP bars on Claude desks need its own Claude status line, which it
 doesn't set while yours is there.
 
+In a terminal, `Alt+J`/`Alt+K` go to the program, so they scroll Claude Code
+as in the TUI, instead of moving pane focus. The app writes
+`~/.config/herdr-app/keys.json` itself, so a rebuild adds the two keys to its
+`terminal` section when they are missing (after a `Ctrl+Alt+Shift+Escape` key
+reset, say). `Alt+H`/`Alt+L` still move focus.
+
 ### Session graph in herdr
 
 `Ctrl+Space Z` on a pane running Claude Code opens

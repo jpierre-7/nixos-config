@@ -77,4 +77,19 @@ in
     # Homebrew or cargo.
     run ${lib.getExe pkgs.herdr} plugin link ${inputs.zoetrope}/herdr-plugin >/dev/null || true
   '';
+
+  # herdr-app binds Alt+J/K to pane focus, which takes them from Claude Code's
+  # scroll (config/claude/keybindings.json). Its `terminal` section wins over
+  # `global`, so hand them to the program there. Patched, not linked: the app
+  # writes the whole file, defaults included. Skipped until the app has written
+  # it, since a file with only these keys would replace its defaults.
+  home.activation.herdrAppScrollKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    keys=''${XDG_CONFIG_HOME:-$HOME/.config}/herdr-app/keys.json
+    if [ -f "$keys" ] && ! ${lib.getExe pkgs.jq} -e '.terminal["alt-j"] and .terminal["alt-k"]' "$keys" >/dev/null; then
+      tmp=$(mktemp "$keys.XXXXXX")
+      ${lib.getExe pkgs.jq} '.terminal += {"alt-j": "terminal", "alt-k": "terminal"}' "$keys" >"$tmp" \
+        && run mv "$tmp" "$keys" || true
+      rm -f "$tmp"
+    fi
+  '';
 }
