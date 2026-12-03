@@ -1446,6 +1446,7 @@ Everything comes from stable except these, pulled from `nixpkgs-unstable` in
 | `claude-code` | Ships several times a week; stable is months behind. Built against stable's `alsa-lib`, which its wrapper puts on `LD_LIBRARY_PATH` |
 | `antigravity-cli` | Not packaged on stable |
 | `tailscale` | Stable sits on 1.98, which the admin console flags as out of date |
+| `proton-vpn` | Proton refuses to run stable's 4.15 ("no longer supported"); unstable tracks the 4.x releases |
 | `wootility` | Wooting's download server no longer serves stable's 5.3.1. Wrapped with `--ozone-platform=x11`, because its window never shows on native Wayland |
 
 `niri` is the one package from neither branch: it is pinned to a commit on

@@ -93,5 +93,6 @@ in
     kanata # 1.12 adds defhands and tap-hold-opposite-hand, which the home-row mods use
     antigravity-cli # not packaged on stable
     tailscale # the admin console flags stable's 1.98 as out of date; clients should track releases
+    proton-vpn # stable's 4.15 is refused: "This version of the app is no longer supported"
     ;
 }
