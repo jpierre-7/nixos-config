@@ -1011,6 +1011,20 @@ To turn it off, delete its `Agent` entry under `PreToolUse` in
 `config/claude/settings.json`. The script is `config/claude/model-router.sh`;
 the `model-router` check in `flake.nix` tests its table.
 
+### "Claude needs you" notifications
+
+When Claude ends a turn waiting on you (a question, a choice, a command to run
+and report back), `claude-needs-you` shows a desktop notification with the end
+of its message. When it's simply done, nothing pops up. A Stop hook sends the
+last message to TypeSafe's Jev, which judges whether Claude is waiting; only a
+clear yes notifies, so an unsure answer or a failed call stays quiet. The hook
+runs in the background, so Claude never waits on it.
+
+Decisions are logged in `~/.local/state/claude-needs-you.jsonl` with Jev's
+answer and the message's first line. To turn it off, delete the `Stop` entry in
+`config/claude/settings.json`. The script is `config/claude/needs-you.sh`; the
+`needs-you` check in `flake.nix` tests it.
+
 ### Prompt cache meter
 
 The `prompt-cache-control` mod draws a row above the Claude Code prompt: how

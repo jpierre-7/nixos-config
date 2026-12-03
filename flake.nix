@@ -373,6 +373,33 @@
               touch $out
             '';
 
+        # The needs-you hook notifies only on a clear "waiting" answer, given here
+        # (no network in a check); notify-send is a stub that records its title.
+        needs-you =
+          pkgs.runCommand "needs-you-check"
+            {
+              nativeBuildInputs = [
+                pkgs.gnugrep
+                pkgs.jq
+              ];
+            }
+            ''
+              mkdir bin
+              printf '#!/bin/sh\necho "$5" >> %s/sent\n' "$PWD" > bin/notify-send
+              chmod +x bin/notify-send
+              export PATH=$PWD/bin:$PATH HOME=$TMPDIR
+              run() {
+                jq -n --arg m "$2" '{cwd: "/home/john/nixos-config", last_assistant_message: $m}' \
+                  | NEEDS_YOU_ANSWER=$1 bash -euo pipefail ${./config/claude/needs-you.sh}
+              }
+              run 0.9 "Which one do you want?"
+              run 0.5 "Next: optional"
+              run 0.1 "Done."
+              run 0.9 ""
+              [ "$(cat sent)" = "Claude needs you: nixos-config" ] || { echo "FAIL sent: $(cat sent)"; exit 1; }
+              touch $out
+            '';
+
         # bind-palette's readers against the real configs: each scope it can read
         # here gives rows, and every niri row it would run is a `niri msg action`
         # niri accepts, flags included; every pattern in the ignore file compiles and the
