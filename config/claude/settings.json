@@ -49,6 +49,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-model-router",
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PostToolUse": [

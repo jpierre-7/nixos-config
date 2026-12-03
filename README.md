@@ -992,6 +992,25 @@ inside another language's code (`python3 -c "..."`), aren't seen. The script is
 `flake.nix` tests it with sample commands (`nix log` on the check prints each
 case and its result).
 
+### Subagent model router
+
+Before Claude starts a subagent, `claude-model-router` asks TypeSafe's Jev
+three yes/no questions about the subagent's task: is it only a lookup, does it
+need careful reasoning, could a mistake be hard to undo. A clear lookup runs on
+haiku, a clear simple edit on sonnet, and everything else stays on the session's
+model. It only moves down, and it leaves the call alone when Jev is unsure, when
+Claude already named a model, for plugin agents (`pstack:*`), or when the API
+can't be reached.
+
+It sends the subagent's description and prompt to `api.typesafe.ai`, using the
+`typesafe-api-key` secret (SECURITY.md). Each call takes under a second and
+costs a fraction of a cent. Every decision lands in
+`~/.local/state/claude-model-router.jsonl` with Jev's three answers, so you can
+check its choices: `jq -c '[.model, .answers, .description]' ~/.local/state/claude-model-router.jsonl`.
+To turn it off, delete its `Agent` entry under `PreToolUse` in
+`config/claude/settings.json`. The script is `config/claude/model-router.sh`;
+the `model-router` check in `flake.nix` tests its table.
+
 ### Prompt cache meter
 
 The `prompt-cache-control` mod draws a row above the Claude Code prompt: how
