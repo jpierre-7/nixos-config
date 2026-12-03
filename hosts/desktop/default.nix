@@ -5,6 +5,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/nixos/workstation.nix
     # The printer's slicer. Desktop only: it compiles from source for a long
     # while, which the laptop doesn't need to sit through.
     ../../modules/nixos/snapmaker-orca.nix

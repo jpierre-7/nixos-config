@@ -8,7 +8,10 @@
 # - Graphics: Mesa (shared). See the README if this machine needs NVIDIA's driver.
 { config, ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/nixos/workstation.nix
+  ];
 
   # Flipping the screen back sets libinput's tablet mode, which suspends internal
   # keyboards. Kanata's output device defaults to the PS/2 bus, which libinput

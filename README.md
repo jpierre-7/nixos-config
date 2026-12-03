@@ -34,13 +34,19 @@ hosts/<host>/           default.nix (hostname-specific bits, stateVersion)
                         lan-mouse.toml (screen side and trusted peer)
 secrets/                encrypted secrets and who can read them (see SECURITY.md)
 modules/nixos/          system modules (boot, networking, audio, desktop, ...)
+                        default.nix: every host; workstation.nix: the graphical session
 modules/home/           Home Manager modules (shell, terminal, editor, apps, ...)
+                        default.nix: every host; workstation.nix: the rest
 home/john.nix           my user's entry point
 config/                 plain config files that the modules read or link
 ```
 
 Shared settings live in `modules/`. A host's `default.nix` only holds what
-differs on that machine.
+differs on that machine. The desktop and laptop import
+`modules/nixos/workstation.nix` there: niri, audio, Steam, kanata, the
+secrets, and the Home Manager modules for all of it. A headless host leaves it
+out and gets only the base (boot, networking, Tailscale, Nix, the user and its
+fish shell).
 
 ### Store-managed vs. live configs
 

@@ -1,21 +1,13 @@
-# System configuration shared by every host.
+# System configuration shared by every host, headless ones included. The
+# graphical session and the apps around it are in workstation.nix, which a
+# host imports from its own default.nix.
 {
   imports = [
-    ./audio.nix
-    ./bluetooth.nix
     ./boot.nix
-    ./desktop.nix
-    ./external-drives.nix
-    ./fonts.nix
-    ./greeter.nix
-    ./kanata.nix
     ./locale.nix
     ./networking.nix
     ./nix-ld.nix
     ./nix.nix
-    ./printing.nix
-    ./steam.nix
-    ./secrets.nix
     ./users.nix
   ];
 }
