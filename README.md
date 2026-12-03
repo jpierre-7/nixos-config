@@ -1265,7 +1265,10 @@ Windows-only. It lists the Proton versions Steam installed as Wine versions
 and runs them through `umu-run` (nixpkgs' `umu-launcher`). To add a game:
 **+** → Add locally installed game, runner Wine, then pick a Proton under the
 game's Runner options → Wine version. To show Steam games too: Preferences →
-Sources → Steam, on. Lutris's own settings and games live in
+Sources → Steam, on. Games installed with the `steam-add-game` Claude skill
+get a Lutris entry that starts them through their Steam shortcut
+(`steam://rungameid/…`), so Steam keeps the only Proton prefix and saves.
+Lutris's own settings and games live in
 `~/.config/lutris` and `~/.local/share/lutris`, not here.
 
 ### Game layers

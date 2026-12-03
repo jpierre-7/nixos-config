@@ -85,6 +85,19 @@ strings ~/.local/share/Steam/userdata/*/config/shortcuts.vdf | grep -i EXE_NAME
 grep -A2 '"APPID"' ~/.local/share/Steam/config/config.vdf
 ```
 
+## 9. Add to Lutris
+
+The Lutris entry starts the game through its Steam shortcut, so Steam's Proton prefix and saves stay the only ones:
+
+```sh
+python3 -I ~/.claude/skills/steam-add-game/scripts/add_to_lutris.py --name "GAME NAME" --appid APPID --dir GAME_FOLDER
+lutris -l -o -j | grep -A3 '"name": "GAME NAME"'
+```
+
+- `APPID` is the number `add_to_steam.py` printed in step 7.
+- If `pga.db` is missing, ask the user to open Lutris once, then run the script again.
+- Lutris reads its database at start, so an open Lutris shows the game after a restart.
+
 ## Report
 
-Lead with: the game is in the Steam library, set to Proton, and the user clicks Play. Then the scan verdict and any crack components it named, the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game.
+Lead with: the game is in the Steam library and in Lutris, set to Proton, and the user clicks Play. Then the scan verdict and any crack components it named, the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game.
