@@ -1,27 +1,8 @@
-# Home Manager configuration shared by every host.
+# Home Manager configuration shared by every host, headless ones included.
+# Everything for the graphical session is in workstation.nix, which
+# modules/nixos/workstation.nix adds.
 {
   imports = [
-    ./airpods.nix
-    ./apps.nix
-    ./backlog.nix
-    ./bind-palette.nix
-    ./claude.nix
-    ./dev.nix
-    ./game-focus-watcher.nix
-    ./herdr.nix
-    ./kanata-keymap.nix
-    ./lan-mouse.nix
-    ./neovim.nix
-    ./niri.nix
-    ./noctalia.nix
-    ./qutebrowser.nix
-    ./call-overlay.nix
-    ./repeat.nix
-    ./screensaver.nix
     ./shell.nix
-    ./soundboard.nix
-    ./syncthing.nix
-    ./terminal.nix
-    ./vicinae.nix
   ];
 }
