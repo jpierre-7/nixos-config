@@ -15,6 +15,14 @@
   networking.hostId = "cbd06106";
   # Root is ext4, so nothing needs a forced import; false is the 26.11 default.
   boot.zfs.forceImportRoot = false;
+  # NixOS imports only pools that fileSystems mounts, and Incus mounts its own
+  # datasets, so without this tank stayed unimported and the preseed failed.
+  boot.zfs.extraPools = [ "tank" ];
+  # The Incus module doesn't order itself after the pool import.
+  systemd.services.incus = {
+    wants = [ "zfs-import.target" ];
+    after = [ "zfs-import.target" ];
+  };
   services.zfs = {
     autoScrub.enable = true;
     trim.enable = true;

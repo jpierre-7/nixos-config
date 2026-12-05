@@ -1466,7 +1466,10 @@ This wipes the disk. Copy anything you want to keep off it first.
    sudo nixos-enter --root /mnt -c 'passwd john'
    ```
 
-4. Reboot without the USB, log in at the console, and run `sudo tailscale up`.
+4. Reboot without the USB, log in at the console, and run
+   `sudo tailscale up --ssh`. The `--ssh` matters on a fresh install: the
+   `tailscale set --ssh` that the config runs at boot comes before the first
+   login, so it doesn't take.
    Remove the old offline `gmktec` node in the Tailscale admin console first,
    or the new one is named `gmktec-1`.
 5. From the desktop or laptop: `ssh john@gmktec`, then
