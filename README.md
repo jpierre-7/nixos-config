@@ -32,6 +32,7 @@ hosts/<host>/           default.nix (hostname-specific bits, stateVersion)
                         hardware-configuration.nix (generated on the machine)
                         niri-outputs.kdl (desktop only: monitor layout)
                         lan-mouse.toml (screen side and trusted peer)
+                        disko.nix (gmktec only: disk layout, applied at install)
 secrets/                encrypted secrets and who can read them (see SECURITY.md)
 modules/nixos/          system modules (boot, networking, audio, desktop, ...)
                         default.nix: every host; workstation.nix: the graphical session
@@ -1435,6 +1436,56 @@ nix build .#nixosConfigurations.desktop.config.system.build.toplevel
 nix build .#nixosConfigurations.laptop.config.system.build.toplevel
 nix fmt             # nixfmt on every .nix file
 ```
+
+## GMKtec server
+
+The GMKtec M5 Plus (old desktop, `gmktec` on the tailnet) is a headless
+[Incus](https://linuxcontainers.org/incus/) host for VMs: `hosts/gmktec/`. It
+skips `modules/nixos/workstation.nix`, so it has no desktop, audio or
+secrets. Its one 1 TB NVMe holds an ext4 root and a ZFS pool, `tank`, that
+Incus keeps its VMs on (`hosts/gmktec/disko.nix`); the second M.2 slot is
+empty. The first boot sets up the Incus storage pool, a NAT bridge
+(`incusbr0`, 10.10.10.0/24) and a default profile that uses both.
+
+### Installing
+
+This wipes the disk. Copy anything you want to keep off it first.
+
+1. Boot the NixOS 26.05 minimal ISO from USB, with ethernet plugged in.
+2. Partition, format and mount with disko:
+
+   ```sh
+   sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+     --mode destroy,format,mount --flake github:jpierre-7/nixos-config#gmktec
+   ```
+
+3. Install, then set your password:
+
+   ```sh
+   sudo nixos-install --flake github:jpierre-7/nixos-config#gmktec --no-root-passwd
+   sudo nixos-enter --root /mnt -c 'passwd john'
+   ```
+
+4. Reboot without the USB, log in at the console, and run `sudo tailscale up`.
+   Remove the old offline `gmktec` node in the Tailscale admin console first,
+   or the new one is named `gmktec-1`.
+5. From the desktop or laptop: `ssh john@gmktec`, then
+   `git clone https://github.com/jpierre-7/nixos-config ~/nixos-config`.
+   From then on, `nup` there pulls and rebuilds.
+
+### Web UI
+
+`https://gmktec:8443`, over the tailnet only (the firewall opens 8443 on
+`tailscale0` alone). The UI logs in with a browser certificate:
+
+1. On the login page, choose to create a new certificate. It downloads a
+   `.crt` and a `.pfx`.
+2. Import the `.pfx` into the browser.
+3. Trust the `.crt` on the server: `scp` it over, then
+   `incus config trust add-certificate incus-ui.crt`.
+
+`incus` works over SSH too, without sudo (`john` is in `incus-admin`, which is
+root-equivalent on that host).
 
 ## Unstable exceptions
 

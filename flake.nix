@@ -1,5 +1,5 @@
 {
-  description = "NixOS configuration for john's desktop and laptop";
+  description = "NixOS configuration for john's desktop, laptop and GMKtec server";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -71,6 +71,12 @@
     snapmaker-orca = {
       url = "github:chrstnwhlrt/nix-snapmaker-orca";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    # Partition layout of the GMKtec (hosts/gmktec/disko.nix): it formats the
+    # disk at install time and supplies fileSystems afterwards.
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     # Encrypted secrets, see SECURITY.md.
     agenix = {
@@ -148,6 +154,7 @@
       nixosConfigurations = {
         desktop = mkHost "desktop";
         laptop = mkHost "laptop";
+        gmktec = mkHost "gmktec";
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
