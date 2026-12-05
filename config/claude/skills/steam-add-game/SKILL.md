@@ -105,7 +105,7 @@ Steam runs a game's redist installers only for its own games, never for non-Stea
 
 ```sh
 nix shell nixpkgs#protontricks -c protontricks APPID -q vcrun2022
-grep -A2 'VC\\\\Runtimes\\\\x64\]' ~/.local/share/Steam/steamapps/compatdata/APPID/pfx/system.reg
+grep -A3 'VC\\\\Runtimes\\\\x64\]' ~/.local/share/Steam/steamapps/compatdata/APPID/pfx/system.reg
 ```
 
 - `-q` goes after the appid: it is a winetricks flag.
