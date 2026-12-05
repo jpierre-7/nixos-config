@@ -99,6 +99,18 @@ lutris -l -o -j | grep -A3 '"slug": "SLUG"'
 - If `pga.db` is missing, ask the user to open Lutris once, then run the script again.
 - Lutris reads its database at start, so an open Lutris shows the game after a restart.
 
+## When Play shows "Microsoft Visual C++ 2015-2022 Redistributable (x64)" is required
+
+Steam runs a game's redist installers only for its own games, never for non-Steam shortcuts. The game's launcher checks the registry for the runtime, so install it into the prefix. This downloads Microsoft's installer through winetricks, so nothing from the game download runs:
+
+```sh
+nix shell nixpkgs#protontricks -c protontricks APPID -q vcrun2022
+grep -A3 'VC\\\\Runtimes\\\\x64\]' ~/.local/share/Steam/steamapps/compatdata/APPID/pfx/system.reg
+```
+
+- `-q` goes after the appid: it is a winetricks flag.
+- protontricks needs the prefix, and Steam makes the prefix on the first Play. So this runs after the user has clicked Play once.
+
 ## Report
 
-Lead with: the game is in the Steam library and in Lutris, set to Proton, and the user clicks Play. Then the scan verdict and any crack components it named, the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game.
+Lead with: the game is in the Steam library and in Lutris, set to Proton, and the user clicks Play. Then the scan verdict and any crack components it named, the folder path, file count verified, archive deleted, and anything left over. Say that you did not launch the game. If the game folder has `_CommonRedist/vcredist`, say that the first Play may ask for the Visual C++ runtime and that you can fix it in one command.
