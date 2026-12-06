@@ -143,6 +143,14 @@
         type filter hook forward priority filter - 1; policy accept;
         iifname "claudebr0" ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16 } drop
       }
+      # Traffic for the host's other addresses (10.10.10.1 on incusbr0, the
+      # LAN and tailnet IPs) is input, not forward, and the firewall's
+      # per-interface DNS opening would let it through. Only the bridge's own
+      # address, plus DHCP broadcasts, may be reached.
+      chain input {
+        type filter hook input priority filter - 1; policy accept;
+        iifname "claudebr0" ip daddr != { 10.10.20.1, 255.255.255.255 } drop
+      }
     '';
   };
 
