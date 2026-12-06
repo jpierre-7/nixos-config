@@ -1469,7 +1469,18 @@ This wipes the disk. Copy anything you want to keep off it first.
 4. Reboot without the USB, log in at the console, and run
    `sudo tailscale up --ssh`. The `--ssh` matters on a fresh install: the
    `tailscale set --ssh` that the config runs at boot comes before the first
-   login, so it doesn't take.
+   login, so it doesn't take. Then take over the pool and rerun the Incus
+   setup, once:
+
+   ```sh
+   sudo zpool import -f tank
+   sudo systemctl restart zfs-import-tank incus-preseed
+   ```
+
+   disko created `tank` from the live USB, whose host ID differs from the
+   GMKtec's, so the first boot refuses to import it ("previously in use from
+   another system") and the Incus setup fails without it. Later boots import
+   it on their own.
    Remove the old offline `gmktec` node in the Tailscale admin console first,
    or the new one is named `gmktec-1`.
 5. From the desktop or laptop: `ssh john@gmktec`, then
@@ -1479,13 +1490,27 @@ This wipes the disk. Copy anything you want to keep off it first.
 ### Web UI
 
 `https://gmktec:8443`, over the tailnet only (the firewall opens 8443 on
-`tailscale0` alone). The UI logs in with a browser certificate:
+`tailscale0` alone). The UI logs in with a client certificate. Make one on
+the machine whose browser should get in, kept in `~/.config/incus-ui/`, out of
+the repo:
 
-1. On the login page, choose to create a new certificate. It downloads a
-   `.crt` and a `.pfx`.
-2. Import the `.pfx` into the browser.
-3. Trust the `.crt` on the server: `scp` it over, then
-   `incus config trust add-certificate incus-ui.crt`.
+```sh
+mkdir -p ~/.config/incus-ui && chmod 700 ~/.config/incus-ui && cd ~/.config/incus-ui
+nix shell nixpkgs#openssl nixpkgs#nssTools -c bash -c '
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -sha384 -days 3650 -subj "/CN=incus-ui-$(hostname)" -keyout incus-ui.key -out incus-ui.crt
+openssl pkcs12 -export -inkey incus-ui.key -in incus-ui.crt -name incus-ui -passout pass: -out incus-ui.pfx
+chmod 600 incus-ui.key incus-ui.pfx
+mkdir -p ~/.pki/nssdb; [ -f ~/.pki/nssdb/cert9.db ] || certutil -N -d sql:$HOME/.pki/nssdb --empty-password
+pk12util -d sql:$HOME/.pki/nssdb -i incus-ui.pfx -W ""'
+ssh john@gmktec 'cat > incus-ui.crt' < incus-ui.crt
+ssh john@gmktec incus config trust add-certificate incus-ui.crt --name "incus-ui-$(hostname)"
+```
+
+`~/.pki/nssdb` is the certificate store qutebrowser and Chrome both read, so
+restart the browser afterwards. The `.crt` is copied over first because
+`incus` can't read `/dev/stdin` in a Tailscale SSH session. The UI's own
+"create a new certificate" flow works too, but then you import the `.pfx` by
+hand.
 
 `incus` works over SSH too, without sudo (`john` is in `incus-admin`, which is
 root-equivalent on that host).
