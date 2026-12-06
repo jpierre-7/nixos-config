@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-NixOS flake for three hosts (`desktop` and `laptop`, which are workstations, and `gmktec`, a headless Incus server), user `john`, with Home Manager as a NixOS module. The README is the user-facing manual (install, everyday use, the Arch-to-NixOS mapping). Keep it accurate when behavior changes.
+NixOS flake for three hosts (`desktop` and `laptop`, which are workstations, and `gmktec`, a headless Incus server) and one Incus guest on the GMKtec (`claude-vm`), user `john`, with Home Manager as a NixOS module. The README is the user-facing manual (install, everyday use, the Arch-to-NixOS mapping). Keep it accurate when behavior changes.
 
 ## Commands
 
