@@ -155,6 +155,8 @@
         desktop = mkHost "desktop";
         laptop = mkHost "laptop";
         gmktec = mkHost "gmktec";
+        # Incus guest on the GMKtec, not a machine of its own.
+        claude-vm = mkHost "claude-vm";
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;

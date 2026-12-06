@@ -1515,6 +1515,36 @@ hand.
 `incus` works over SSH too, without sudo (`john` is in `incus-admin`, which is
 root-equivalent on that host).
 
+### Claude dev VM
+
+An always-on NixOS VM (`hosts/claude-vm/`) where Claude Code runs with
+passwordless sudo and `--dangerously-skip-permissions` (the `claude` alias
+there). Root inside it protects nothing, so the limits are outside it:
+
+- **Network** (`hosts/gmktec/default.nix`): its own bridge, `claudebr0`
+  (10.10.20.0/24), with the internet and nothing else. The host drops its
+  traffic to private ranges (the LAN, the other VM bridge), the tailnet
+  (100.64.0.0/10) and link-local, and of the host's own ports only DHCP and
+  DNS answer it. It isn't on the tailnet.
+- **Snapshots**: hourly, kept 2 days (the `claude-vm` Incus profile).
+  `incus snapshot list claude-vm`, then `incus snapshot restore claude-vm <name>`.
+- **GitHub**: a bot account that may push branches and open PRs, but not
+  merge them or push to `main`.
+
+Get in from the GMKtec: `incus exec claude-vm -- su -l john`. The web UI's
+console works too.
+
+Created once, on the GMKtec, after a rebuild there adds the bridge and profile:
+
+```sh
+incus launch images:nixos/26.05 claude-vm --vm --profile claude-vm
+incus exec claude-vm -- env NIX_CONFIG="experimental-features = nix-command flakes" \
+  nixos-rebuild switch --flake github:jpierre-7/nixos-config#claude-vm
+```
+
+Later changes: `sudo nixos-rebuild switch --flake github:jpierre-7/nixos-config#claude-vm`
+inside it.
+
 ## Unstable exceptions
 
 Everything comes from stable except these, pulled from `nixpkgs-unstable` in
