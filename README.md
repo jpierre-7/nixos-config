@@ -858,7 +858,9 @@ In a terminal, `Alt+J`/`Alt+K` go to the program, so they scroll Claude Code
 as in the TUI, instead of moving pane focus. The app writes
 `~/.config/herdr-app/keys.json` itself, so a rebuild adds the two keys to its
 `terminal` section when they are missing (after a `Ctrl+Alt+Shift+Escape` key
-reset, say). `Alt+H`/`Alt+L` still move focus.
+reset, say). `Alt+H`/`Alt+L` still move focus. The same patch binds
+`Ctrl+Alt+J`/`Ctrl+Alt+K` to the next/previous space (the app's own keys for
+that are `Ctrl+Shift+PgDn`/`PgUp`; `Alt+Shift+J`/`K` swap panes there).
 
 ### Session graph in herdr
 
