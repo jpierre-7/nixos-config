@@ -82,14 +82,16 @@
             };
           };
         }
-        # The Claude dev VM (hosts/claude-vm): 4 vCPU, 8 GB, 100 GB, starts with
+        # The Claude dev VM (hosts/claude-vm): 4 vCPU, 12 GB, 100 GB, starts with
         # the host, and hourly ZFS snapshots kept 2 days, to roll back whatever
         # the agent breaks. The NixOS images aren't signed for Secure Boot.
         {
           name = "claude-vm";
           config = {
             "limits.cpu" = "4";
-            "limits.memory" = "8GiB";
+            # 8 GiB swapped under parallel rustc builds (nix flake check compiles
+            # pinned packages no cache has)
+            "limits.memory" = "12GiB";
             "boot.autostart" = "true";
             "security.secureboot" = "false";
             "snapshots.schedule" = "@hourly";
