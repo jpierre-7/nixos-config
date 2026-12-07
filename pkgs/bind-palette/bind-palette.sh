@@ -1,5 +1,5 @@
 # One fuzzy search over every scope's binds: niri (Noctalia's rows tagged), qutebrowser, nvim,
-# kanata, herdr, the herdr desktop app and WezTerm. Each row shows the trigger beside its action, so searching teaches
+# kanata, herdr, the herdr desktop app, Claude Code and WezTerm. Each row shows the trigger beside its action, so searching teaches
 # the bind. niri and Noctalia rows run; app rows copy their trigger. Rows the ignore file
 # names are hidden. Vicinae's dmenu can't bind extra keys, so hiding is its own list, reached
 # from the palette's "Hide binds" and "Hidden binds" rows.
@@ -166,6 +166,22 @@ herdr_app_rows() {
     | '"$tsv" "$keys"
 }
 
+# Claude Code's keybindings.json (config/claude/keybindings.json, linked live): only the binds set
+# there, since Claude Code can't list its defaults. Context "Global" rows show bare, others as
+# "Scroll: ...". A null action unbinds a default, so it isn't a row.
+claude_rows() {
+  local keys=${CLAUDE_CONFIG_DIR:-$HOME/.claude}/keybindings.json
+  [[ -r $keys ]] || return 0
+  jq -r '
+    def cap: if length > 1 then (.[0:1] | ascii_upcase) + .[1:] else . end;
+    (.bindings // [])[] | .context as $ctx | .bindings | to_entries[] | select(.value != null)
+    | ["claude",
+       (if $ctx == "Global" then "" else "\($ctx): " end) + (.key | split("+") | map(cap) | join("+")),
+       (.value | gsub("(?<c>[A-Z])"; " " + (.c | ascii_downcase)) | gsub(":"; " ")),
+       ""]
+    | '"$tsv" "$keys"
+}
+
 # WezTerm's keys that differ from its defaults: `show-keys` with the config, minus `-n show-keys`
 # without it, default key table only. Callbacks are named events in keys.lua, so they read as actions.
 wezterm_rows() {
@@ -200,6 +216,7 @@ all_rows() {
   kanata_rows || true
   herdr_rows || true
   herdr_app_rows || true
+  claude_rows || true
   wezterm_rows || true
 }
 
