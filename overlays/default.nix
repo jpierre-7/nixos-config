@@ -94,5 +94,6 @@ in
     antigravity-cli # not packaged on stable
     tailscale # the admin console flags stable's 1.98 as out of date; clients should track releases
     proton-vpn # stable's 4.15 is refused: "This version of the app is no longer supported"
+    qutebrowser # stable's QtWebEngine 6.11.2 aborts the whole browser when a page sets `cursor: cell` (spreadsheets)
     ;
 }
