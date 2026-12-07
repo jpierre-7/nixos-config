@@ -83,11 +83,13 @@ in
   # `global`, so hand them to the program there. Patched, not linked: the app
   # writes the whole file, defaults included. Skipped until the app has written
   # it, since a file with only these keys would replace its defaults.
-  home.activation.herdrAppScrollKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  # Ctrl+Alt+J/K go to the next/previous space, vim-style: the app's own are on
+  # Ctrl+Shift+PgDn/PgUp, and Alt+Shift+J/K is its pane swap.
+  home.activation.herdrAppKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     keys=''${XDG_CONFIG_HOME:-$HOME/.config}/herdr-app/keys.json
-    if [ -f "$keys" ] && ! ${lib.getExe pkgs.jq} -e '.terminal["alt-j"] and .terminal["alt-k"]' "$keys" >/dev/null; then
+    if [ -f "$keys" ] && ! ${lib.getExe pkgs.jq} -e '.terminal["alt-j"] and .terminal["alt-k"] and .global["ctrl-alt-j"] and .global["ctrl-alt-k"]' "$keys" >/dev/null; then
       tmp=$(mktemp "$keys.XXXXXX")
-      ${lib.getExe pkgs.jq} '.terminal += {"alt-j": "terminal", "alt-k": "terminal"}' "$keys" >"$tmp" \
+      ${lib.getExe pkgs.jq} '.terminal += {"alt-j": "terminal", "alt-k": "terminal"} | .global += {"ctrl-alt-j": "space.next", "ctrl-alt-k": "space.prev"}' "$keys" >"$tmp" \
         && run mv "$tmp" "$keys" || true
       rm -f "$tmp"
     fi
