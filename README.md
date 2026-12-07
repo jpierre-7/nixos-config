@@ -372,12 +372,13 @@ compile is reported and skipped.
 | kanata | the home-row mods and base-layer remaps in `config/kanata/keymap.kbd` |
 | herdr | only the keys `config/herdr/config.toml` sets: herdr can't list its defaults |
 | herdr-app | the desktop app's `~/.config/herdr-app/keys.json`, defaults included (the app writes the whole file); its `terminal` binds show as `terminal: <key>` |
+| claude | only the keys `config/claude/keybindings.json` sets (Claude Code can't list its defaults); non-Global ones show as `<context>: <key>`, unbinds (`null`) don't show |
 | WezTerm | only the keys that differ from WezTerm's defaults (`show-keys` with and without the config) |
 
 It reads each app's active config every time it opens, so a bind shows up
 exactly when it works: after `nrs` for niri, kanata and WezTerm (qutebrowser
-also needs a restart or `:config-source`), right away for nvim, herdr and the
-herdr desktop app.
+also needs a restart or `:config-source`), right away for nvim, herdr, the herdr desktop app
+and Claude Code.
 WezTerm's Lua callbacks in `config/wezterm/keys.lua` are named events, so they
 list as `move-pane-left-or-send-to-nvim` rather than `user-defined-3`.
 `bind-palette list` prints the shown rows as TSV, `list --all` every row and

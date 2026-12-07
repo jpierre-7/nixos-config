@@ -427,6 +427,7 @@
               cp ${./config/niri/config.kdl} $XDG_CONFIG_HOME/niri/config.kdl
               cp ${./config/bind-palette/ignore} $XDG_CONFIG_HOME/bind-palette/ignore
               cp ${./config/herdr/config.toml} $XDG_CONFIG_HOME/herdr/config.toml
+              mkdir -p $HOME/.claude && cp ${./config/claude/keybindings.json} $HOME/.claude/keybindings.json
               # The app writes keys.json itself, so the repo has none: a sample in its format.
               echo '{"global":{"alt-]":"tab.next","ctrl--":"app.zoom_out"},"terminal":{"ctrl-backspace":"send:\u0017"}}' \
                 >$XDG_CONFIG_HOME/herdr-app/keys.json
@@ -435,12 +436,14 @@
               bind-palette list --hidden | wc -l >hidden
               ! grep "invalid pattern" err || { echo "FAIL ignore file"; failed=1; }
               [ "$(<shown)" -gt 0 ] && [ "$(<hidden)" -gt 0 ] || { echo "FAIL ignore file hides all or none"; failed=1; }
-              for scope in niri noctalia kanata herdr herdr-app; do
+              for scope in niri noctalia kanata herdr herdr-app claude; do
                 n=$(grep -c "^$scope"$'\t' rows || true)
                 echo "$scope: $n rows"
                 [ "$n" -gt 0 ] || failed=1
               done
               grep -qF $'niri\tMod+Ctrl+Slash\tShow the kanata keymap\t' rows || { echo "FAIL keymap viewer row"; failed=1; }
+              grep -qF $'claude\tSelect: Alt+j\tselect next\t' rows || { echo "FAIL claude row"; failed=1; }
+              ! grep -qF $'claude\tScroll: Ctrl+end' rows || { echo "FAIL claude null bind shown"; failed=1; }
               for row in $'Alt+]\ttab next' $'Ctrl+-\tapp zoom out' $'terminal: Ctrl+Backspace\tsend ^W'; do
                 grep -qF "herdr-app"$'\t'"$row" rows || { echo "FAIL herdr-app row: $row"; failed=1; }
               done
