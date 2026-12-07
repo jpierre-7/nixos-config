@@ -13,6 +13,20 @@
         "alt+g": "scroll:top",
         "alt+shift+g": "scroll:bottom"
       }
+    },
+    {
+      "context": "Select",
+      "bindings": {
+        "alt+j": "select:next",
+        "alt+k": "select:previous"
+      }
+    },
+    {
+      "context": "Confirmation",
+      "bindings": {
+        "alt+j": "confirm:next",
+        "alt+k": "confirm:previous"
+      }
     }
   ]
 }
