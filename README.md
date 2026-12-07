@@ -1564,17 +1564,23 @@ ruleset):
 4. Add a branch ruleset (Settings → Rules → Rulesets → New branch ruleset):
    target the default branch, add "Repository admin" to the bypass list for
    pull requests only, and turn on restrict deletions, block force pushes,
-   require a pull request (1 approval), and require the `review` status check
-   (it can be picked once the workflow has run on a PR).
+   require a pull request (1 approval), dismiss stale approvals when new
+   commits are pushed (so an approval can't carry over to commits pushed after
+   it), and require the `review` status check (it can be picked once the
+   workflow has run on a PR).
 5. Only then add `jpierre-7-claudebot` as a collaborator with Write access, and
    accept the invite signed in as the bot.
 
 Once, in the VM (`incus exec claude-vm -- su -l john`), with the bot's classic
-token (scope `repo` only, never `workflow`):
+token (scopes `repo` and `read:org`, which `gh auth login` refuses a token
+without; never `workflow`):
 
 ```sh
 gh auth login --with-token     # paste the token, then Ctrl+D
 gh auth setup-git
+# setup-git writes gh's /nix/store path, which breaks after an update and
+# garbage collection; point the helper at gh on PATH instead
+git config --global --replace-all credential.https://github.com.helper '!gh auth git-credential' '^!'
 git config --global user.name jpierre-7-claudebot
 git config --global user.email 365798795+jpierre-7-claudebot@users.noreply.github.com
 claude                         # log in once
