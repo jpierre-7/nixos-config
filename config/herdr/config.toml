@@ -26,8 +26,14 @@ new_tab = "prefix+t"
 split_vertical = "prefix+|"
 split_horizontal = "prefix+minus"
 copy_mode = "prefix+c"
+# These two only move the highlight in herdr's own picker (prefix+shift+w).
 navigate_workspace_up = "k"
 navigate_workspace_down = "j"
+# One keypress to the previous/next space, in the panel's SPACES order. Alt+j/k
+# is Claude Code's scroll (config/claude/keybindings.json) and Ctrl(+Alt)+j/k is
+# WezTerm's pane move/resize. Alt+Shift+h/l moves WezTerm tabs, so j/k fits here.
+previous_workspace = "alt+shift+k"
+next_workspace = "alt+shift+j"
 # Herdr's picker highlights rows in the hidden sidebar, so prefix+w goes to the
 # agent cards column instead.
 workspace_picker = "prefix+shift+w"

@@ -792,7 +792,9 @@ confirms, Esc cancels.
 Enter goes to the highlighted one, `r` renames it, Esc goes back. `Ctrl+Space a`
 closes or reopens the panel in the current tab. Herdr's own picker moved to
 `Ctrl+Space W`, since its highlight is in the hidden sidebar, and renaming a
-space moved from there to `Ctrl+Space S`.
+space moved from there to `Ctrl+Space S`. `Alt+Shift+j`/`Alt+Shift+k` go
+straight to the next or previous space, without opening the panel. (`Alt+j`/`k`
+are Claude Code's scroll.)
 
 Settings opens `config/herdr/config.toml` in Neovim and reloads it when you quit.
 Herdr's `menu` is in its hidden sidebar: `Ctrl+Space b` shows it.
