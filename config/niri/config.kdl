@@ -335,6 +335,8 @@ binds {
 
     Mod+Q { close-window; }
     Mod+F { maximize-column; }
+    // Real fullscreen draws over the bar, for games; Mod+F keeps the bar.
+    Mod+Ctrl+F hotkey-overlay-title="Fullscreen (covers the bar)" { fullscreen-window; }
 
     Mod+Return { spawn "wezterm"; }
     Mod+Space repeat=false { spawn "vicinae" "toggle"; }
