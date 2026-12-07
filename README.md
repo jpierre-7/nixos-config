@@ -1528,8 +1528,13 @@ there). Root inside it protects nothing, so the limits are outside it:
   DNS answer it. It isn't on the tailnet.
 - **Snapshots**: hourly, kept 2 days (the `claude-vm` Incus profile).
   `incus snapshot list claude-vm`, then `incus snapshot restore claude-vm <name>`.
-- **GitHub**: a bot account that may push branches and open PRs, but not
-  merge them or push to `main`.
+- **GitHub**: the bot account `jpierre-7-claudebot`, which may push branches
+  and open PRs, but not merge them or push to `main`. Every PR it opens is
+  reviewed by `.github/workflows/claude-review.yml`. The workflow posts
+  comments and fails on a "block" verdict, and the ruleset on `main` needs it
+  to pass and needs your approval. Review bot PRs on GitHub; don't check their
+  branches out on the desktop, where `config/claude/settings.json` is live
+  and its hooks would run at once.
 
 Get in from the GMKtec: `incus exec claude-vm -- su -l john`. The web UI's
 console works too.
@@ -1544,6 +1549,36 @@ incus exec claude-vm -- env NIX_CONFIG="experimental-features = nix-command flak
 
 Later changes: `sudo nixos-rebuild switch --flake github:jpierre-7/nixos-config#claude-vm`
 inside it.
+
+#### Giving the VM a repo
+
+Once per repo, as yourself (the repo must be public, or on GitHub Pro, for a
+ruleset):
+
+1. Install the [Claude GitHub App](https://github.com/apps/claude) on the
+   repo; the review action takes its token from it.
+2. Run `claude setup-token`, and save the token as the Actions secret
+   `CLAUDE_CODE_OAUTH_TOKEN` (repo Settings → Secrets and variables → Actions).
+3. Copy `.github/workflows/claude-review.yml` into the repo (it's written for
+   this one; adjust its prompt).
+4. Add a branch ruleset (Settings → Rules → Rulesets → New branch ruleset):
+   target the default branch, add "Repository admin" to the bypass list for
+   pull requests only, and turn on restrict deletions, block force pushes,
+   require a pull request (1 approval), and require the `review` status check
+   (it can be picked once the workflow has run on a PR).
+5. Only then add `jpierre-7-claudebot` as a collaborator with Write access, and
+   accept the invite signed in as the bot.
+
+Once, in the VM (`incus exec claude-vm -- su -l john`), with the bot's classic
+token (scope `repo` only, never `workflow`):
+
+```sh
+gh auth login --with-token     # paste the token, then Ctrl+D
+gh auth setup-git
+git config --global user.name jpierre-7-claudebot
+git config --global user.email 365798795+jpierre-7-claudebot@users.noreply.github.com
+claude                         # log in once
+```
 
 ## Unstable exceptions
 
