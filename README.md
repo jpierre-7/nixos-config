@@ -874,6 +874,17 @@ The package patches its fixed colors to the terminal's own, so the graph follows
 Noctalia's palette like everything else. If `nix flake update zoetrope` fails on a
 `substituteInPlace` line, upstream moved one of those colors.
 
+### Dialog keys in Claude Code
+
+`Alt+J`/`Alt+K` move the selection down/up in Claude Code's select lists and
+confirmation dialogs (`config/claude/keybindings.json`), including the
+folder-trust dialog ("Is this a project you trust?"). Bare `j`/`k` already work
+in most lists, but not there: that dialog throws every letter away and jumps to
+"No, exit", so typing can't approve the folder by accident, and no keybinding
+gets past that. Outside fullscreen mode, in a plain WezTerm tab, WezTerm keeps
+`Alt+J`/`Alt+K` to scroll its own history. Use the arrows or `Ctrl+N`/`Ctrl+P`
+there. Inside herdr the keys reach Claude Code.
+
 ### Reviewing a Claude session's changes
 
 In herdr, `Ctrl+Space d` on a pane running Claude Code opens
