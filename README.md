@@ -879,12 +879,24 @@ Noctalia's palette like everything else. If `nix flake update zoetrope` fails on
 
 ### Dialog keys in Claude Code
 
-`Alt+J`/`Alt+K` move the selection down/up in Claude Code's select lists and
-confirmation dialogs (`config/claude/keybindings.json`), including the
+`Alt+J`/`Alt+K` move the selection down/up in Claude Code's menus
+(`config/claude/keybindings.json`): select lists (`/model`, `/resume`,
+permission prompts, AskUserQuestion), confirmation dialogs, the `/` and `@`
+completion menu, `/config` and plugin selects above the prompt. That includes the
 folder-trust dialog ("Is this a project you trust?"). Bare `j`/`k` already work
 in most lists, but not there: that dialog throws every letter away and jumps to
 "No, exit", so typing can't approve the folder by accident, and no keybinding
-gets past that. Outside fullscreen mode, in a plain WezTerm tab, WezTerm keeps
+gets past that. Bare letters can't move the completion menu or `/config`'s
+search box either, because they type.
+
+Claude Code hardcodes a few rows to the arrows and `Ctrl+N`/`Ctrl+P`, and no
+keybinding reaches them: a text row in a list (AskUserQuestion's "Type
+something.", where `j`/`k` type and `Alt+J`/`Alt+K` do nothing), the "Chat
+about this" row under AskUserQuestion (`Alt+K` there declines the question), its
+review screen, the agents list's search, and `/config`'s search box before `↓`
+moves into the list. Use `Ctrl+N`/`Ctrl+P` there.
+
+Outside fullscreen mode, in a plain WezTerm tab, WezTerm keeps
 `Alt+J`/`Alt+K` to scroll its own history. Use the arrows or `Ctrl+N`/`Ctrl+P`
 there. Inside herdr the keys reach Claude Code.
 
