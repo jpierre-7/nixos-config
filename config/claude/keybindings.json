@@ -27,6 +27,27 @@
         "alt+j": "confirm:next",
         "alt+k": "confirm:previous"
       }
+    },
+    {
+      "context": "Autocomplete",
+      "bindings": {
+        "alt+j": "autocomplete:next",
+        "alt+k": "autocomplete:previous"
+      }
+    },
+    {
+      "context": "Settings",
+      "bindings": {
+        "alt+j": "select:next",
+        "alt+k": "select:previous"
+      }
+    },
+    {
+      "context": "AbovePromptSelect",
+      "bindings": {
+        "alt+j": "abovePrompt:highlightNext",
+        "alt+k": "abovePrompt:highlightPrevious"
+      }
     }
   ]
 }
