@@ -42,6 +42,15 @@
   # Wootility comes from unstable, wrapped for XWayland (overlays/default.nix).
   hardware.wooting.enable = true;
 
+  # Onboard Realtek RTL8851BU Bluetooth (USB 13d3:3601) drops BLE links and A2DP
+  # packets ("Missing completion reports … firmware bug"), so the Xbox controller
+  # can't pair and speakers cut out. A TP-Link UB500 does Bluetooth instead; keep
+  # the onboard radio unauthorized so BlueZ never uses it. Wi-Fi on the same card
+  # is PCIe (rtw89_8851be) and unaffected.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="13d3", ATTR{idProduct}=="3601", ATTR{authorized}="0"
+  '';
+
   # Which side of this machine the laptop sits on, and whose certificate to trust.
   home-manager.users.john.xdg.configFile."lan-mouse/config.toml".source = ./lan-mouse.toml;
 
