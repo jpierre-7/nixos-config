@@ -1470,6 +1470,9 @@ nix build .#nixosConfigurations.laptop.config.system.build.toplevel
 nix fmt             # nixfmt on every .nix file
 ```
 
+`.github/workflows/flake-check.yml` runs `nix flake check` on every pull
+request. It doesn't build the hosts, so run the `nix build` lines yourself.
+
 ## GMKtec server
 
 The GMKtec M5 Plus (old desktop, `gmktec` on the tailnet) is a headless
