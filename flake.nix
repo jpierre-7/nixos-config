@@ -463,6 +463,7 @@
             ''
               export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config XDG_STATE_HOME=$TMPDIR/state
               noctalia config validate ${hm.xdg.configFile."noctalia/noctalia-config.toml".source}
+              noctalia plugins lint ${./config/noctalia/plugins}
               touch $out
             '';
 

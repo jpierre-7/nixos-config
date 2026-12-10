@@ -1377,10 +1377,12 @@ and back in), then restart Vesktop.
 - **Mod+Ctrl+G** (`sound-stop`): stops it.
 - `sound-volume CALL [YOU]`: sets both volumes in percent (default 100/20),
   with no rebuild. Bare, it prints them.
+- The megaphone in Noctalia's bar (`config/noctalia/plugins/soundboard/`): a
+  slider for each volume and a stop button. A new volume applies from the next
+  sound, not to the one playing.
 
 Left out of the port: the meme pictures, the Klipy GIF key, repeat-to-stack,
-Shift+Enter to paste a sound as a file (Vicinae's dmenu has no second key),
-and the DankMaterialShell bar widget.
+and Shift+Enter to paste a sound as a file (Vicinae's dmenu has no second key).
 
 ### Vesktop plugins
 
