@@ -6,9 +6,7 @@ output "DP-3" {
     // Without this niri focuses whichever output it finds first, which was the LG.
     focus-at-startup
     mode "5120x1440@240.000"
-    // Games only (the VRR window rule in config/niri/config.kdl): OLEDs can
-    // flicker when the refresh rate swings, which desktop use does constantly.
-    variable-refresh-rate on-demand=true
+    // No variable-refresh-rate: this OLED flickers with it on (seen in Overwatch).
     scale 1
     transform "normal"
     position x=0 y=0
