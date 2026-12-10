@@ -1,0 +1,26 @@
+# The soundboard's volumes in the bar. Only buttons and sliders: sound-volume
+# and sound-stop (pkgs/soundboard/) do the work. Linked and placed in the bar by
+# modules/home/noctalia.nix.
+id = "jpierre-7/soundboard"
+name = "Soundboard"
+version = "1.0.0"
+plugin_api = 24 # runAsync with an argument list
+author = "jpierre-7"
+icon = "speakerphone"
+description = "Volume of sound-pick's clips, and a button that stops them."
+dependencies = ["sound-volume", "sound-stop"]
+
+[[widget]]
+id = "soundboard"
+entry = "widget.luau"
+
+  [widget.actions]
+  left = "panel-toggle jpierre-7/soundboard:panel"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 320
+height = 270
+placement = "attached"
+open_near_click = true

@@ -77,6 +77,7 @@ in
         "workspaces"
         "group:g2"
         "airpods"
+        "soundboard"
       ];
       widget_spacing = 10;
 
@@ -159,6 +160,7 @@ in
       "noctalia/wallhaven"
       "alexander/screen-toolkit"
       "harveywuk/airpods" # needs the librepods daemon from airpods.nix
+      "jpierre-7/soundboard" # written here, linked below
     ];
 
     shell.font_family = "Maple Mono";
@@ -294,8 +296,12 @@ in
     };
     widget.notes.type = "noctalia/notes:notes";
     widget.screen-toolkit.type = "alexander/screen-toolkit:widget";
+    widget.soundboard.type = "jpierre-7/soundboard:soundboard";
     widget.wallhaven.type = "noctalia/wallhaven:wallhaven";
   };
+
+  # Noctalia also loads plugins from this folder, next to its plugin repos.
+  xdg.dataFile."noctalia/plugins/soundboard".source = ../../config/noctalia/plugins/soundboard;
 
   # Your Wallpapers repo, pinned in flake.lock. Read-only: add wallpapers by
   # pushing to that repo and running `nix flake update wallpapers`.
