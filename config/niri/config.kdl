@@ -280,13 +280,6 @@ window-rule {
     open-focused true
 }
 
-// Games turn on VRR where the output has it on-demand (the desktop's host.kdl).
-// Same app-ids as the kanata game layers in modules/home/game-focus-watcher.nix.
-window-rule {
-    match app-id=r#"^(osu!|steam_app_.*|Terraria(\.bin\.x86_64)?|dotnet)$"#
-    variable-refresh-rate true
-}
-
 // Mod+Ctrl+M's mirror of the laptop screen (niri-mirror, modules/home/niri.nix).
 // Niri has no output mirroring, so wl-mirror shows eDP-1 fullscreen on the HDMI.
 window-rule {
