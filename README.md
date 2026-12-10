@@ -19,6 +19,7 @@ full system with one `nixos-install` (or `nixos-rebuild switch`).
 | Network | NetworkManager, Tailscale, NixOS firewall |
 | Sync | Syncthing (user service) |
 | Mouse, keyboard, clipboard sharing | Lan Mouse + lan-clip, over the tailnet |
+| Game streaming | Sunshine (desktop) → Moonlight (laptop), over the tailnet |
 | Keys | kanata: home-row mods, Caps Lock → Escape (`config/kanata/keymap.kbd`); keymap viewer on Mod+Ctrl+Slash |
 | Font | Maple Mono (+ Nerd Font builds), Noto, Noto Color Emoji |
 
@@ -31,6 +32,7 @@ pkgs/                   local derivations (librepods, lan-clip, Vencord with use
 hosts/<host>/           default.nix (hostname-specific bits, stateVersion)
                         hardware-configuration.nix (generated on the machine)
                         niri-outputs.kdl (desktop only: monitor layout)
+                        sunshine.nix (desktop only: game streaming)
                         lan-mouse.toml (screen side and trusted peer)
                         disko.nix (gmktec only: disk layout, applied at install)
 secrets/                encrypted secrets and who can read them (see SECURITY.md)
@@ -272,6 +274,8 @@ These need an account or a login, so they can't be declared:
   up here only after your next bookmark change or a restart.
 - Lan Mouse: trust each machine's certificate on the other one (see
   [Sharing the mouse and keyboard](#sharing-the-mouse-and-keyboard)).
+- Sunshine and Moonlight: choose the web login and pair the laptop (see
+  [Playing desktop games on the laptop](#playing-desktop-games-on-the-laptop)).
 - Open `nvim` once and let lazy.nvim install plugins. It installs the commits
   in `config/nvim/lazy-lock.json`. `:Lazy update` and `:Lazy sync` (`U`/`S` in
   its window) move past them; commit the lock file after updating on purpose,
@@ -691,6 +695,82 @@ daemon restarts.
 
 The `lan-clip` flake input is pinned to a reviewed commit, because the daemon
 reads the private key and every copy. Read the diff before moving it.
+
+### Playing desktop games on the laptop
+
+[Sunshine](https://docs.lizardbyte.dev/projects/sunshine/latest/) on the desktop
+(`hosts/desktop/sunshine.nix`) streams its screen to
+[Moonlight](https://moonlight-stream.org) on the laptop, at home or away. Both
+go through the tailnet: Sunshine's ports are open on `tailscale0` only, and it
+never asks the router to forward one.
+
+**One-time setup**, at home:
+
+1. After the first rebuild, reboot the desktop and log in, so the new device
+   permissions apply.
+2. On the desktop, open https://localhost:47990 (accept the self-signed
+   certificate) and choose the web login. It's stored in `~/.config/sunshine`,
+   not here. Settings and apps can't be changed in that page; they're in
+   `hosts/desktop/sunshine.nix`.
+3. On the laptop, open Moonlight, add a PC by hand with the address `desktop`,
+   and click it. Type the PIN it shows into the web page's PIN tab. The web page
+   answers only the desktop itself; from the laptop, reach it with
+   `ssh -L 47990:localhost:47990 john@desktop` and the same address.
+4. In Moonlight's settings:
+   - "Capture system keyboard shortcuts" → on, always. Otherwise Super and
+     Alt+Tab act on the laptop.
+   - "Quit app on host PC after ending stream" → on. It puts the monitor back
+     after *Desktop 16:9*; a running game isn't closed.
+   - Leave "Optimize mouse for remote desktop" off. With it the cursor isn't
+     held, and can cross the laptop's top edge through Lan Mouse.
+   - Video bitrate: below the upload speed at home.
+
+**From away:**
+
+1. `wake-desktop` ([above](#waking-the-desktop)). Moonlight's own wake button
+   only works on the home LAN.
+2. If the desktop was shut down, it now waits at the login screen, where
+   Sunshine isn't running yet: it starts with your session. Log in without
+   seeing it: press Super+M on the laptop, type the password, Enter, then Left
+   Ctrl+Right Ctrl to get the keyboard back
+   ([Lan Mouse](#sharing-the-mouse-and-keyboard)). After some seconds the
+   desktop shows as online in Moonlight. If it doesn't, try again: press Escape
+   before the password to clear the box. After a suspend you're still logged in,
+   so skip this step.
+3. In Moonlight, start *Desktop*, or *Desktop 16:9* to fill the laptop's screen
+   (it puts the G9 in 2560x1440 while it runs; *Desktop* shows the whole 32:9
+   picture as a band). If the lock screen is up, type the password into it. Then
+   start the game as usual. Set its resolution to the monitor's.
+4. Ctrl+Alt+Shift+Q ends the stream. To lock the desktop right away, lock it
+   before that; otherwise it locks by itself after 15 idle minutes.
+
+Good to know:
+
+- The desktop's monitors show everything you do, and anyone there can use the
+  keyboard and mouse while it's unlocked.
+- Leave the G9 in standby, not switched off at its button: a monitor that is
+  gone can't be streamed.
+- If a *Desktop 16:9* stream drops instead of being ended, the G9 stays in 16:9
+  until you reconnect and quit, or run
+  `niri msg output DP-3 mode 5120x1440@240.000`.
+- A power cut or a crash of the desktop means waking it and logging in again.
+- `tailscale ping desktop` should end with "via" an IP address. "via DERP" means
+  the traffic goes through Tailscale's relay, which is too slow for games; some
+  hotel and company networks force that.
+
+While a stream runs, `sunshine-stream-guard` (same file) holds off the idle
+screensaver and lock, because controller input doesn't count as activity, and
+keeps Lan Mouse's edge on the desktop off, because the streamed cursor would
+cross it back to the laptop. Both return when the stream ends or drops.
+
+**Keys.** Home-row mods run once, on the desktop: kanata there grabs Sunshine's
+virtual keyboard like any other, so [game layers](#game-layers) work as if you
+sat at it. The laptop switches to `passthrough` while Moonlight has focus.
+Kanata leaves mice and controllers alone. Plug the controller into the laptop;
+Sunshine creates a matching one on the desktop.
+
+If something fails, see `journalctl --user -u sunshine -u sunshine-stream-guard`
+on the desktop.
 
 ### Idle screensaver
 
@@ -1333,7 +1413,7 @@ every keyboard, and back to the layer it had before when focus leaves:
 
 | Layer | For | What it is |
 |---|---|---|
-| `passthrough` | osu! (`osu!`, `steam_app_0`) | every key stock, no tap-hold, so timing is exact; Caps stays Escape |
+| `passthrough` | osu! (`osu!`, `steam_app_0`), Moonlight on the laptop | every key stock, no tap-hold, so timing is exact; Caps stays Escape |
 | `game` | Steam games (`steam_app_*`), Terraria (`Terraria`), tModLoader (`dotnet`) | passthrough plus arrows on `/` (up), Right Alt (left), Right Super and Menu (down), Right Ctrl (right) |
 
 **Both Shifts + Esc** toggles passthrough by hand, for anything the watcher
@@ -1720,8 +1800,10 @@ NixOS way.
 
 Both machines use Mesa (`hardware.graphics.enable` in
 `modules/nixos/desktop.nix`), which runs AMD and Intel GPUs with no extra
-driver. If a machine turns out to have an NVIDIA GPU that should use NVIDIA's
-driver, add this to that host's `default.nix` (not to the shared modules):
+driver. The laptop adds `intel-media-driver` for hardware video decoding, which
+Mesa lacks on Intel. If a machine turns out to have an NVIDIA GPU that should
+use NVIDIA's driver, add this to that host's `default.nix` (not to the shared
+modules):
 
 ```nix
 services.xserver.videoDrivers = [ "nvidia" ];
