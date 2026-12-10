@@ -15,7 +15,8 @@ let
 
   # App-id regexes (whole app-id) to kanata layers; the first match wins, so
   # osu!'s steam_app_0 (osu!stable under umu, like any game without a Steam id)
-  # comes before Steam's.
+  # comes before Steam's. The VRR window rule in config/niri/config.kdl lists
+  # the same app-ids.
   layers = [
     [
       "osu!"

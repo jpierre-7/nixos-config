@@ -280,6 +280,13 @@ window-rule {
     open-focused true
 }
 
+// Games turn on VRR where the output has it on-demand (the desktop's host.kdl).
+// Same app-ids as the kanata game layers in modules/home/game-focus-watcher.nix.
+window-rule {
+    match app-id=r#"^(osu!|steam_app_.*|Terraria(\.bin\.x86_64)?|dotnet)$"#
+    variable-refresh-rate true
+}
+
 // Mod+Ctrl+M's mirror of the laptop screen (niri-mirror, modules/home/niri.nix).
 // Niri has no output mirroring, so wl-mirror shows eDP-1 fullscreen on the HDMI.
 window-rule {
@@ -484,13 +491,14 @@ binds {
     Mod+Shift+8 { move-window-to-workspace 8 focus=false; }
     Mod+Shift+9 { move-window-to-workspace 9 focus=false; }
     // The LG on the desktop's HDMI port and back to the ultrawide (the two ends
-    // of the number row), by name so the port doesn't matter.
+    // of the number row). The ultrawide goes by port, like the workspaces above:
+    // its full name includes its serial number, and this repo is public.
     // Niri's move-window-to-monitor always takes focus along, so the wrapper
     // (modules/home/niri.nix) focuses the old monitor again. Here, not in the
     // desktop's host.kdl: the login screen appends that file and has no binds.
     // On the laptop neither output exists and the binds do nothing.
     Mod+Shift+0 hotkey-overlay-title="Send window to the LG monitor" { spawn "niri-send-window" "LG Electronics LG FULL HD 0x01010101"; }
-    Mod+Shift+grave hotkey-overlay-title="Send window to the ultrawide" { spawn "niri-send-window" "Shenzhen KTC Technology Group EI491CUR J0 0000000000000"; }
+    Mod+Shift+grave hotkey-overlay-title="Send window to the ultrawide" { spawn "niri-send-window" "DP-3"; }
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
