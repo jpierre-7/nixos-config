@@ -154,6 +154,10 @@ in
       };
 
       downloads.location.directory = "~/Downloads";
+      # Milliseconds after a download finishes until it leaves the bar; the
+      # default, -1, keeps it until `:download-clear`. Failed ones always stay,
+      # so `:download-retry` still finds them.
+      downloads.remove_finished = 5000;
       confirm_quit = [ "downloads" ];
       input.insert_mode.auto_load = true;
       # Ctrl+E in a text field edits it in Neovim, as everywhere else here.

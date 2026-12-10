@@ -736,6 +736,10 @@ filter (not on `file://`). Binds added on top of the defaults:
 | `,uw` | dark mode on/off for this site, kept across restarts |
 | `,c` | open this page in Chrome (for passkey logins, which stall here) |
 
+A finished download leaves the bar at the top after 5 seconds; the file is in
+`~/Downloads`. `:download-open` only works until then. A failed one stays until
+you run `:download-retry` or `:download-clear`.
+
 **Bitwarden.** [qutewarden](https://github.com/HefKer/qutewarden) fills from
 the vault through `rbw`. It matches Items by URI, not by name. The picker is
 Vicinae, except where qutewarden asks for typed text (`,qg` on a page whose form
