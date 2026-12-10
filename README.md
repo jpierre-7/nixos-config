@@ -1268,6 +1268,11 @@ power, Air, Inst. New out of the box it's in MSD mode and also shows up as a
 "Scarlett Welcome Disk" USB drive: turn MSD mode off in the control panel,
 then power-cycle the interface. Set up in `hosts/desktop/default.nix`.
 
+The Shure MV7X plugs into its XLR input, which is "Scarlett Solo (3rd Gen.)
+Input 1 Mic" in the input list. It's a dynamic mic, so leave 48V off and turn
+the gain knob up high. Make it the default input once (WirePlumber remembers
+it); the soundboard mic below follows the default.
+
 ### Wooting keyboard
 
 The desktop's Wooting 60HE is set up with **Wootility** (in Vicinae), which
