@@ -59,18 +59,34 @@
               }
               {
                 type = "builtin";
-                name = "gain";
+                name = "gain-left";
                 label = "linear";
                 # Output = input x Mult; 4.0 is +12 dB, HefKer's value for their
-                # mic. Lower it if friends hear you too loud.
+                # mic. Lower both gains if friends hear you too loud.
+                control.Mult = 4.0;
+              }
+              {
+                # One gain per channel: a single mono output links only to the
+                # soundboard's left channel, and PipeWire rejects a port used twice.
+                type = "builtin";
+                name = "gain-right";
+                label = "linear";
                 control.Mult = 4.0;
               }
             ];
             links = [
               {
                 output = "denoise:Audio Out";
-                input = "gain:In";
+                input = "gain-left:In";
               }
+              {
+                output = "denoise:Audio Out";
+                input = "gain-right:In";
+              }
+            ];
+            outputs = [
+              "gain-left:Out"
+              "gain-right:Out"
             ];
           };
           # Passive, so the real mic stays suspended until something records the soundboard mic.
@@ -84,6 +100,10 @@
             "node.name" = "soundboard-pass.out";
             "node.passive" = true;
             "audio.rate" = 48000;
+            "audio.position" = [
+              "FL"
+              "FR"
+            ];
             "target.object" = "soundboard-in";
             "node.dont-reconnect" = true;
           };
