@@ -1338,7 +1338,9 @@ The game focus watcher (`pkgs/game-focus-watcher/`,
 `modules/home/game-focus-watcher.nix`) is a user service that follows niri's
 focus events and talks to each kanata instance over TCP (port 7070, and 7071
 for the laptop's second instance, on 127.0.0.1 only). To give another game a
-layer, add its app id (`niri msg windows`) to `layers` there. Layers a key only
+layer, add its app id (`niri msg windows`) to `layers` there, and to the VRR
+window rule in `config/niri/config.kdl`, which turns on variable refresh rate
+for the same games on the desktop's ultrawide. Layers a key only
 holds (`layer-while-held`) are never restored after a game, since one would
 stay on after its key is released. Adapted from
 [HefKer/nixos-config](https://github.com/HefKer/nixos-config#osu-passthrough)

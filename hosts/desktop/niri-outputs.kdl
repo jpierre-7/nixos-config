@@ -1,11 +1,14 @@
-// Outputs for the desktop: the 5120x1440 ultrawide, and a 1080p LG to its right.
+// Outputs for the desktop: the 5120x1440 ultrawide (Samsung Odyssey G93SC), and a 1080p LG to its right.
 // Both are on the RX 9070 XT; the motherboard's HDMI is dead while a card is in,
 // because the firmware turns the CPU's graphics off.
 // Linked to ~/.config/niri/host.kdl by hosts/desktop/default.nix.
 output "DP-3" {
     // Without this niri focuses whichever output it finds first, which was the LG.
     focus-at-startup
-    mode "5120x1440@119.988"
+    mode "5120x1440@240.000"
+    // Games only (the VRR window rule in config/niri/config.kdl): OLEDs can
+    // flicker when the refresh rate swings, which desktop use does constantly.
+    variable-refresh-rate on-demand=true
     scale 1
     transform "normal"
     position x=0 y=0
