@@ -5,8 +5,9 @@
 # - Power: battery and power profiles come from UPower and power-profiles-daemon
 #   (shared, because Noctalia's widgets use them on both machines). Closing the
 #   lid suspends by default.
-# - Graphics: Mesa (shared). See the README if this machine needs NVIDIA's driver.
-{ config, ... }:
+# - Graphics: Mesa (shared), plus Intel's video driver below. See the README if
+#   this machine needs NVIDIA's driver.
+{ config, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -65,6 +66,12 @@
       return 1
     '';
   };
+
+  # Moonlight, the client for the desktop's Sunshine (hosts/desktop/sunshine.nix).
+  # Mesa has no VA-API driver for Intel GPUs, so without Intel's own the CPU
+  # would likely decode the stream.
+  home-manager.users.john.home.packages = [ pkgs.moonlight-qt ];
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
 
   # Which side of this machine the desktop sits on, and whose certificate to trust.
   home-manager.users.john.xdg.configFile."lan-mouse/config.toml".source = ./lan-mouse.toml;

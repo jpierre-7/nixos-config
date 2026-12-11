@@ -9,6 +9,8 @@
     # The printer's slicer. Desktop only: it compiles from source for a long
     # while, which the laptop doesn't need to sit through.
     ../../modules/nixos/snapmaker-orca.nix
+    # Game streaming to the laptop.
+    ./sunshine.nix
   ];
 
   # Niri's config.kdl ends with `include optional=true "host.kdl"`; this fills it

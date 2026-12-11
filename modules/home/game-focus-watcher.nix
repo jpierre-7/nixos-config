@@ -40,6 +40,14 @@ let
       "dotnet"
       "game"
     ]
+    # A stream of the desktop (hosts/desktop/sunshine.nix). The desktop's kanata
+    # grabs Sunshine's virtual keyboard like a real one and picks the layer for
+    # the game there. Home-row mods here too would turn a held WASD key into a
+    # modifier before it was sent.
+    [
+      "com\\.moonlight_stream\\.Moonlight"
+      "passthrough"
+    ]
   ];
   # Layers a key only holds on (layer-while-held), never saved as the layer to
   # restore: restored with ChangeLayer, a held layer stays on after the key is
