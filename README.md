@@ -1477,7 +1477,11 @@ nix fmt             # nixfmt on every .nix file
 ```
 
 `.github/workflows/flake-check.yml` runs `nix flake check` on every pull
-request. It doesn't build the hosts, so run the `nix build` lines yourself.
+request and every push to `main`. It doesn't build the hosts, so run the
+`nix build` lines yourself. It keeps the Nix store in the GitHub Actions cache,
+saved by the runs on `main`: a PR that doesn't touch `flake.lock` or
+`overlays/` takes a few minutes, and one that moves niri or noctalia compiles
+them again (about 35 minutes), until it's merged and `main` saves the result.
 
 ## GMKtec server
 

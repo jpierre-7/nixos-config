@@ -2,14 +2,24 @@ name: flake-check
 
 # Evaluates every host and runs the flake's checks on each pull request, so a
 # broken config shows up before the merge. It doesn't build the hosts.
+#
+# The checks need the patched noctalia and the pinned niri, which aren't on
+# cache.nixos.org, so a cold run spends about 35 minutes compiling them. The
+# Nix store is kept in the GitHub Actions cache instead. A PR can restore only
+# its own caches and main's, never another PR's, so the run on each push to
+# main is what saves the store that the next PR starts from. That also keeps a
+# PR's store, the bot's included, out of every other run.
 
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: flake-check-${{ github.event.pull_request.number }}
+  group: flake-check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,6 +31,17 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      # shortcut: no build cache, so the patched niri and noctalia compile on
-      # every run; add one if the wait gets in the way.
+      # Only flake.lock and the overlay decide which niri and noctalia get
+      # built, so a new key (and a new saved cache) comes only when they change.
+      # On a miss, the newest main cache is restored and only the change builds.
+      # shortcut: no garbage collection before the save, so the cache also holds
+      # their build inputs (GitHub keeps 10 GB a repo and drops entries unused
+      # for 7 days); trim with gc-max-store-size plus GC roots if it outgrows that.
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'overlays/**') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          # Only main saves. A PR's cache would be usable by that PR alone, and
+          # its few GB could push main's out of the 10 GB.
+          save: ${{ github.event_name == 'push' }}
       - run: nix flake check --print-build-logs
