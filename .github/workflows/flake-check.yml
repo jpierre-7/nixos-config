@@ -41,4 +41,7 @@ jobs:
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'overlays/**') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
+          # Only main saves. A PR's cache would be usable by that PR alone, and
+          # its few GB could push main's out of the 10 GB.
+          save: ${{ github.event_name == 'push' }}
       - run: nix flake check --print-build-logs
