@@ -1,4 +1,8 @@
 add_newline = true
+# Default is 500 ms. Right after login, herdr reopens every pane while the
+# desktop is still starting, and the [sudo] check took longer than that, so
+# each pane opened with a timeout warning.
+command_timeout = 2000
 
 # Each bar is a pill: its outer ends are the Nerd Font round caps U+E0B6
 # (left) and U+E0B4 (right), the same ones the herdr agent cards use

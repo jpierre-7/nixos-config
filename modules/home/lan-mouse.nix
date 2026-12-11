@@ -178,7 +178,12 @@ in
       Description = "Turn the Lan Mouse edge off while the other machine is locked";
       # A restarted Lan Mouse turns the edge back on; restarting with it forgets
       # the last state, so the next message applies again.
-      After = [ "lan-mouse.service" ];
+      # Without the target in After, systemd orders the target after this unit,
+      # which is a cycle through lan-mouse.service, and drops one of the two.
+      After = [
+        "graphical-session.target"
+        "lan-mouse.service"
+      ];
       PartOf = [ "lan-mouse.service" ];
     };
     Service = {
