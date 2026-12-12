@@ -16,6 +16,14 @@ let
   output = "DP-3";
   normalMode = "5120x1440@240.000";
 
+  # xwayland-satellite 0.8.3 keeps the 16:9 mode list after the G9 goes back, so
+  # X apps (Proton games) top out at 2560 wide. niri starts a fresh one on the
+  # next X client; this closes every X app, Steam included.
+  restoreMode = pkgs.writeShellScript "sunshine-restore-mode" ''
+    ${niri} msg output ${output} mode ${normalMode}
+    ${pkgs.procps}/bin/pkill -f '^xwayland-satellite '
+  '';
+
   # Two things on this machine get in the way of a stream, and Sunshine has no
   # hook for "client connected" (an app's prep-cmd doesn't run on a reconnect,
   # and its undo waits until the app is quit, not until the stream ends). So this
@@ -94,7 +102,7 @@ in
         prep-cmd = [
           {
             do = "${niri} msg output ${output} mode 2560x1440";
-            undo = "${niri} msg output ${output} mode ${normalMode}";
+            undo = "${restoreMode}";
           }
         ];
       }
