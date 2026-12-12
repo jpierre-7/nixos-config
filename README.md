@@ -1411,8 +1411,11 @@ forget the account.
 Steam comes from nixpkgs' NixOS module (`programs.steam`,
 `modules/nixos/steam.nix`), on both machines. The module adds the 32-bit Mesa
 drivers games need and the udev rules for Steam's controllers. Proton is
-Steam's own: turn it on under Settings → Compatibility. Games and settings live
-in `~/.local/share/Steam`, not here.
+Steam's own: turn it on under Settings → Compatibility. GE-Proton
+(`proton-ge-bin`) is added too, because it ships Wine's Wayland driver, which
+`PROTON_ENABLE_WAYLAND=1` needs and Proton Experimental 11 lacks. Pick it per
+game under Properties → Compatibility. Games and settings live in
+`~/.local/share/Steam`, not here.
 
 Some games need a fix that lives in Steam, not in this repo. Redo it after a
 reinstall:
