@@ -1211,6 +1211,16 @@ all of them). A plugin that adds its rules through hooks, like ponytail, is
 listed under plugins, not skills. Its test runs with
 `claude plugin test config/claude/mods/active-skills`.
 
+The `label-colors` mod (`config/claude/mods/label-colors/`) colors the bold
+label that opens a paragraph of a reply, like **Next:**, in the theme's
+`claude` accent. The global `config/claude/CLAUDE.md` asks Claude to write
+those labels in bold, and Claude Code's themes have no color for bold. Only
+terminal reply blocks with such a label are redrawn, with Claude Code's own
+markdown renderer; every other block is drawn as before. A labelled paragraph
+that wraps lines its later rows up under the text, not the label. Labels in
+list items and code blocks are left alone. Its test runs with
+`claude plugin test config/claude/mods/label-colors`.
+
 ### Terminal browser
 
 The `terminal-browser` plugin opens a Chromium page inside Claude Code with
