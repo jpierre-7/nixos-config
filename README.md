@@ -722,7 +722,8 @@ never asks the router to forward one.
    - "Quit app on host PC after ending stream" → on. It puts the monitor back
      after *Desktop 16:9*; a running game isn't closed.
    - Leave "Optimize mouse for remote desktop" off. With it the cursor isn't
-     held, and can cross the laptop's top edge through Lan Mouse.
+     held, can cross the laptop's top edge through Lan Mouse, and games that
+     turn the camera with the mouse don't work.
    - Video bitrate: below the upload speed at home.
 
 **From away:**
@@ -739,7 +740,8 @@ never asks the router to forward one.
    so skip this step.
 3. In Moonlight, start *Desktop*, or *Desktop 16:9* to fill the laptop's screen
    (it puts the G9 in 2560x1440 while it runs; *Desktop* shows the whole 32:9
-   picture as a band). If the lock screen is up, type the password into it. Then
+   picture as a band). Quitting *Desktop 16:9* also closes Steam, its games and
+   every other X app, so X sees the ultrawide again. If the lock screen is up, type the password into it. Then
    start the game as usual. Set its resolution to the monitor's.
 4. Ctrl+Alt+Shift+Q ends the stream. To lock the desktop right away, lock it
    before that; otherwise it locks by itself after 15 idle minutes.
@@ -750,6 +752,9 @@ Good to know:
   through Lan Mouse. Moonlight doesn't see Ctrl+Alt+Shift+Q through Lan Mouse,
   so the stream can't be ended, and the keys go through the desktop's kanata
   twice.
+- The desktop's own cursor doesn't show in the stream, only a game's. Outside a
+  game, Ctrl+Alt+Shift+M turns on "Optimize mouse for remote desktop" for the
+  current stream, so the laptop draws its cursor. Press it again before playing.
 - The desktop's monitors show everything you do, and anyone there can use the
   keyboard and mouse while it's unlocked.
 - Leave the G9 in standby, not switched off at its button: a monitor that is
