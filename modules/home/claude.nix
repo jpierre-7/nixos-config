@@ -36,6 +36,9 @@ in
     # A band above the prompt after a skill turns on or runs, and /active for
     # the plugins and skills this session has.
     ".claude/skills/active-skills".source = ../../config/claude/mods/active-skills;
+    # Colors the bold label that opens a paragraph of a reply (**Next:**), which
+    # the global CLAUDE.md asks for; the theme has no color for bold.
+    ".claude/skills/label-colors".source = ../../config/claude/mods/label-colors;
     # Left to itself, terminal-browser links its skill into ~/.claude/skills and
     # ~/.agents/skills on first run, to one store path that a later update or GC
     # leaves dangling. "no" here is its own opt-out for that, and it's what its
