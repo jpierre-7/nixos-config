@@ -942,6 +942,11 @@ updates it (read the diff first; mods are unsandboxed code that runs programs).
 Its HP/SP bars on Claude desks need its own Claude status line, which it
 doesn't set while yours is there.
 
+Its terminals use Maple Mono, as WezTerm does. The app's own JetBrains Mono drew
+bold as plain text, which hid Claude Code's bold and headings. A rebuild sets
+`font` in `~/.config/herdr-app/settings.json` only while it has none, so a font
+picked in Settings stays.
+
 In a terminal, `Alt+J`/`Alt+K` go to the program, so they scroll Claude Code
 as in the TUI, instead of moving pane focus. The app writes
 `~/.config/herdr-app/keys.json` itself, so a rebuild adds the two keys to its

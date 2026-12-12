@@ -94,4 +94,19 @@ in
       rm -f "$tmp"
     fi
   '';
+
+  # herdr-app's terminals use its built-in JetBrains Mono unless told otherwise,
+  # and that drew bold as plain text, so Claude Code's bold and headings didn't
+  # show. Maple Mono, as in WezTerm (config/wezterm/wezterm.lua), has a real Bold.
+  # Patched like keys.json above, and only while no font is set, so one picked in
+  # the app's Settings stays.
+  home.activation.herdrAppFont = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    settings=''${XDG_CONFIG_HOME:-$HOME/.config}/herdr-app/settings.json
+    if [ -f "$settings" ] && ! ${lib.getExe pkgs.jq} -e 'has("font")' "$settings" >/dev/null; then
+      tmp=$(mktemp "$settings.XXXXXX")
+      ${lib.getExe pkgs.jq} '.font = "Maple Mono"' "$settings" >"$tmp" \
+        && run mv "$tmp" "$settings" || true
+      rm -f "$tmp"
+    fi
+  '';
 }
