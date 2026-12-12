@@ -746,6 +746,10 @@ never asks the router to forward one.
 
 Good to know:
 
+- Type on the laptop's own keyboard while streaming, not on the desktop's
+  through Lan Mouse. Moonlight doesn't see Ctrl+Alt+Shift+Q through Lan Mouse,
+  so the stream can't be ended, and the keys go through the desktop's kanata
+  twice.
 - The desktop's monitors show everything you do, and anyone there can use the
   keyboard and mouse while it's unlocked.
 - Leave the G9 in standby, not switched off at its button: a monitor that is
