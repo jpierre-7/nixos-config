@@ -1420,6 +1420,7 @@ reinstall:
 | Game | Problem | Fix |
 |------|---------|-----|
 | Marvel Rivals (desktop) | Only the left half of the ultrawide takes clicks. xwayland-satellite tells X11 apps DP-3 is 2560 wide, not 5120, so Wine sizes the game's screen to half the monitor. | Launch Options: `PROTON_ENABLE_WAYLAND=1 %command%` (Proton 10 or newer), so the game skips XWayland. Then set Display → Resolution to 5120×1440 in the game, because it keeps the old size it saved. |
+| Hellblade II (desktop) | The game draws a 16:9 picture in the middle of the ultrawide, with black bars at both sides. Same cause as Marvel Rivals: through XWayland it thinks the screen is 2560×1440. The game supports 32:9 itself, so it needs no mod. | Launch Options: `PROTON_ENABLE_WAYLAND=1 %command%`. Then set the resolution to 5120×1440 in the game's settings, because it keeps the 2560×1440 it saved. |
 
 ### Lutris
 
