@@ -1414,6 +1414,13 @@ drivers games need and the udev rules for Steam's controllers. Proton is
 Steam's own: turn it on under Settings → Compatibility. Games and settings live
 in `~/.local/share/Steam`, not here.
 
+Some games need a fix that lives in Steam, not in this repo. Redo it after a
+reinstall:
+
+| Game | Problem | Fix |
+|------|---------|-----|
+| Marvel Rivals (desktop) | Only the left half of the ultrawide takes clicks. xwayland-satellite tells X11 apps DP-3 is 2560 wide, not 5120, so Wine sizes the game's screen to half the monitor. | Launch Options: `PROTON_ENABLE_WAYLAND=1 %command%` (Proton 10 or newer), so the game skips XWayland. Then set Display → Resolution to 5120×1440 in the game, because it keeps the old size it saved. |
+
 ### Lutris
 
 Lutris (`programs.lutris`, `modules/home/apps.nix`) is the library for
