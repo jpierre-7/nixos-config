@@ -722,7 +722,8 @@ never asks the router to forward one.
    - "Quit app on host PC after ending stream" → on. It puts the monitor back
      after *Desktop 16:9*; a running game isn't closed.
    - Leave "Optimize mouse for remote desktop" off. With it the cursor isn't
-     held, and can cross the laptop's top edge through Lan Mouse.
+     held, can cross the laptop's top edge through Lan Mouse, and games that
+     turn the camera with the mouse don't work.
    - Video bitrate: below the upload speed at home.
 
 **From away:**
@@ -750,6 +751,9 @@ Good to know:
   through Lan Mouse. Moonlight doesn't see Ctrl+Alt+Shift+Q through Lan Mouse,
   so the stream can't be ended, and the keys go through the desktop's kanata
   twice.
+- The desktop's own cursor doesn't show in the stream, only a game's. Outside a
+  game, Ctrl+Alt+Shift+M turns on "Optimize mouse for remote desktop" for the
+  current stream, so the laptop draws its cursor. Press it again before playing.
 - The desktop's monitors show everything you do, and anyone there can use the
   keyboard and mouse while it's unlocked.
 - Leave the G9 in standby, not switched off at its button: a monitor that is
