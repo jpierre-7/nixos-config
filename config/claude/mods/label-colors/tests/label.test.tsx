@@ -33,17 +33,18 @@ test('colorFor: the words in a title pick its color', async () => {
   expect(colorFor('Urgent')).toBe('error')
   expect(colorFor('Need to test')).toBe('yellow')
   expect(colorFor('Not checked:')).toBe('yellow')
-  expect(colorFor('Done:')).toBe('success')
+  expect(colorFor('Done:')).toBe('green')
+  expect(colorFor('Changed:')).toBe('green')
   expect(colorFor('Cause:')).toBe('suggestion')
   expect(colorFor('Skipped:')).toBe('inactive')
-  expect(colorFor('Funding bot')).toBe('claude')
-  expect(colorFor('Next:')).toBe('claude')
+  expect(colorFor('Funding bot')).toBe('magenta')
+  expect(colorFor('Next:')).toBe('magenta')
 })
 
-test('a labelled block draws the label in the accent; others are the engine\'s', async $ => {
+test('a labelled block draws the label in its color; others are the engine\'s', async $ => {
   const labelled = await $.ui.mount({ ...ROW, props: { text: '**Next:** run it', isFirstOfReply: true } })
   const label = await labelled.find({ type: 'Text', text: 'Next: ' })
-  expect(label?.props.color).toBe('claude')
+  expect(label?.props.color).toBe('magenta')
   await labelled.unmount()
 
   const titled = await $.ui.mount({ ...ROW, props: { text: '**Urgent**\n- fix it', isFirstOfReply: true } })

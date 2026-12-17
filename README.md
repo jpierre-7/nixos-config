@@ -1227,10 +1227,10 @@ pick its color (`PALETTE` in `hooks/register.tsx`, first match wins):
 | --- | --- |
 | urgent, blocked, broken, failing, risk, don't | red (`error`) |
 | test, todo, pending, waiting, not checked, question | yellow (the terminal's ANSI yellow, since Noctalia paints Claude's `warning` purple) |
-| done, fixed, works, shipped, merged, passed | `success` |
+| done, fixed, works, shipped, merged, passed, changed, added, updated | green (the terminal's ANSI green; Claude's `success` is cyan in Noctalia, too close to `suggestion`) |
 | note, why, cause, context, tip, separately | `suggestion` |
 | skipped, later, parked, deferred, not doing | `inactive` |
-| anything else (Next, Fix, a section name) | the `claude` accent |
+| anything else (Next, Fix, a section name) | magenta (the terminal's ANSI magenta; Claude's `claude` accent is the same green) |
 
 Only terminal reply blocks with a label or title are redrawn, with Claude
 Code's own markdown renderer; every other block is drawn as before. A
