@@ -9,18 +9,20 @@ const TITLE = /^(?:\*\*([^*\n]{1,80})\*\*|#{1,6}[ \t]+(.+?))[ \t]*$/
 const FENCE = /^\s*(```|~~~)/
 
 // What a title says picks its color; the first row that matches wins, so the
-// urgent words come first. Theme keys follow Claude Code's theme; `yellow` is
-// the terminal's own (WezTerm's Noctalia palette), because Noctalia's theme
-// paints Claude's `warning` key purple.
+// urgent words come first. Theme keys follow Claude Code's theme; `yellow` and
+// `green` are the terminal's own (WezTerm's Noctalia palette), because
+// Noctalia's theme paints Claude's `warning` key purple and its `success` key
+// cyan, too close to `suggestion`. The fallback is `magenta`, because the
+// `claude` accent is the same green as ANSI green.
 const PALETTE: [RegExp, Color][] = [
   [/\b(urgent|blocked|blocker|broken|breaking|fail(s|ed|ing|ure)?|risk|danger|warning|don'?t)\b/i, 'error'],
   [/\b(test(s|ing)?|todo|to do|pending|waiting|not checked|unchecked|verify|questions?|unknown)\b/i, 'yellow'],
-  [/\b(done|fixed|works|working|shipped|merged|passed|passing)\b/i, 'success'],
+  [/\b(done|fixed|works|working|shipped|merged|passed|passing)\b/i, 'green'],
   [/\b(note|why|cause|context|tip|fyi|separately)\b/i, 'suggestion'],
   [/\b(skipped|later|parked|deferred|not doing)\b/i, 'inactive'],
 ]
 export const colorFor = (label: string): Color =>
-  PALETTE.find(([re]) => re.test(label))?.[1] ?? 'claude'
+  PALETTE.find(([re]) => re.test(label))?.[1] ?? 'magenta'
 
 export type Part = { label?: string; title?: boolean; text: string }
 
