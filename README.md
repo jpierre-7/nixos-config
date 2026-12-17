@@ -1217,13 +1217,26 @@ listed under plugins, not skills. Its test runs with
 `claude plugin test config/claude/mods/active-skills`.
 
 The `label-colors` mod (`config/claude/mods/label-colors/`) colors the bold
-label that opens a paragraph of a reply, like **Next:**, in the theme's
-`claude` accent. The global `config/claude/CLAUDE.md` asks Claude to write
-those labels in bold, and Claude Code's themes have no color for bold. Only
-terminal reply blocks with such a label are redrawn, with Claude Code's own
-markdown renderer; every other block is drawn as before. A labelled paragraph
-that wraps lines its later rows up under the text, not the label. Labels in
-list items and code blocks are left alone. Its test runs with
+label that opens a paragraph of a reply, like **Next:**, and every title: a
+line that is all bold (**Funding bot**) or a markdown heading. The global
+`config/claude/CLAUDE.md` asks Claude to write those labels in bold, and
+Claude Code's themes have no color for bold. The words in a label or title
+pick its color (`PALETTE` in `hooks/register.tsx`, first match wins):
+
+| Words like | Color |
+| --- | --- |
+| urgent, blocked, broken, failing, risk, don't | red (`error`) |
+| test, todo, pending, waiting, not checked, question | yellow (the terminal's ANSI yellow, since Noctalia paints Claude's `warning` purple) |
+| done, fixed, works, shipped, merged, passed | `success` |
+| note, why, cause, context, tip, separately | `suggestion` |
+| skipped, later, parked, deferred, not doing | `inactive` |
+| anything else (Next, Fix, a section name) | the `claude` accent |
+
+Only terminal reply blocks with a label or title are redrawn, with Claude
+Code's own markdown renderer; every other block is drawn as before. A
+labelled paragraph that wraps lines its later rows up under the text, not the
+label; a title's paragraph goes under the title. Labels and titles in list
+items and code blocks are left alone. Its test runs with
 `claude plugin test config/claude/mods/label-colors`.
 
 ### Terminal browser
