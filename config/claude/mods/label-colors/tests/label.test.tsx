@@ -34,6 +34,7 @@ test('colorFor: the words in a title pick its color', async () => {
   expect(colorFor('Need to test')).toBe('yellow')
   expect(colorFor('Not checked:')).toBe('yellow')
   expect(colorFor('Done:')).toBe('green')
+  expect(colorFor('Changed:')).toBe('green')
   expect(colorFor('Cause:')).toBe('suggestion')
   expect(colorFor('Skipped:')).toBe('inactive')
   expect(colorFor('Funding bot')).toBe('magenta')

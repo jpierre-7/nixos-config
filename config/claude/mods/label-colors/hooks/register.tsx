@@ -17,7 +17,7 @@ const FENCE = /^\s*(```|~~~)/
 const PALETTE: [RegExp, Color][] = [
   [/\b(urgent|blocked|blocker|broken|breaking|fail(s|ed|ing|ure)?|risk|danger|warning|don'?t)\b/i, 'error'],
   [/\b(test(s|ing)?|todo|to do|pending|waiting|not checked|unchecked|verify|questions?|unknown)\b/i, 'yellow'],
-  [/\b(done|fixed|works|working|shipped|merged|passed|passing)\b/i, 'green'],
+  [/\b(done|fixed|works|working|shipped|merged|passed|passing|changed|added|created|opened|updated)\b/i, 'green'],
   [/\b(note|why|cause|context|tip|fyi|separately)\b/i, 'suggestion'],
   [/\b(skipped|later|parked|deferred|not doing)\b/i, 'inactive'],
 ]
