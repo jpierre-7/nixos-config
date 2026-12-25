@@ -3,6 +3,10 @@
   # PipeWire with its ALSA, PulseAudio and JACK front-ends, as on Arch.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true; # lets PipeWire use realtime scheduling
+  # Claude Code's own installer puts a prebuilt binary in ~/.local/bin, which runs
+  # through nix-ld (nix-ld.nix) and needs libasound.so.2 for /voice call. The Nix
+  # package brings its own (overlays/default.nix).
+  programs.nix-ld.libraries = [ pkgs.alsa-lib ];
   services.pipewire = {
     enable = true;
     alsa.enable = true;
