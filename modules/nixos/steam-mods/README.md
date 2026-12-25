@@ -1,6 +1,6 @@
 # Mod lists
 
-One file per game (`sons-of-the-forest.nix`), registered in `lists` in
+One file per game (such as `sons-of-the-forest.nix`), registered in `lists` in
 `default.nix`. The format and most of the code come from
 [HefKer/nixos-config](https://github.com/HefKer/nixos-config#mod-deploy).
 
@@ -35,7 +35,8 @@ anyway. `~/.local/share/mods/overlay/<game>/launch.log` says what happened.
 | Key | Meaning |
 |---|---|
 | `appId`, `title`, `install` | Steam's id, the name shown, the folder in `steamapps/common` |
-| `build` | the `buildid` the list was checked on |
+| `build` | the `buildid` the list was checked on; with `exe`, that file's sha256 |
+| `exe` | for a game added as a non-Steam shortcut: its `.exe` in the install folder. `appId` is then the shortcut's id (its folder in `steamapps/compatdata`), and `title` its name |
 | `roots` | top-level folders and files a mod may write; anything else fails the build |
 | `selections`, `default` | each names its `sides`, `types` and at most one `playthrough` |
 | `settings` | globs of mod settings in the install dir, kept when a new `build` clears the writable dir, and backed up |

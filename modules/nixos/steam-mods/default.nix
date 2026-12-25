@@ -14,6 +14,7 @@ let
   home = config.users.users.john.home;
 
   lists = {
+    cyberpunk-2077 = import ./cyberpunk-2077.nix;
     sons-of-the-forest = import ./sons-of-the-forest.nix;
   };
 
@@ -83,6 +84,8 @@ let
         config = [ ];
         # steam-config-nix settings the mods need, e.g. a loader's DLL override.
         app = { };
+        # The game's .exe in the install dir, for a game added to Steam as a non-Steam shortcut: appId is then the shortcut's id.
+        exe = null;
       };
       l = defaults // list;
       unknown = lib.subtractLists (required ++ lib.attrNames defaults) (lib.attrNames list);
@@ -102,6 +105,7 @@ let
             config
             title
             build
+            exe
             default
             paused
             ;
@@ -171,11 +175,24 @@ let
     {
       inherit json;
       warnings = lib.unique (lib.concatMap (p: p.warnings) (lib.attrValues picked));
-      app.${l.appId} = l.app // {
-        preHook = ''
-          wrappers=(${lib.getExe launch} ${json} "''${wrappers[@]}")
-        '';
-      };
+      app =
+        let
+          settings = l.app // {
+            preHook = ''
+              wrappers=(${lib.getExe launch} ${json} "''${wrappers[@]}")
+            '';
+          };
+        in
+        if l.exe == null then
+          { apps.${l.appId} = settings; }
+        else
+          {
+            # The id Steam gave the shortcut, so the patcher edits that one and the prefix and its saves stay.
+            nonSteamApps.${l.title} = settings // {
+              id = lib.toInt l.appId;
+              target = "${cfg.library}/common/${l.install}/${l.exe}";
+            };
+          };
       desktop =
         map (
           e:
@@ -197,7 +214,9 @@ let
           })
         ];
       pick = {
-        inherit (l) appId;
+        # What steam://rungameid takes: a shortcut's is a longer number made from its id.
+        appId =
+          if l.exe == null then l.appId else config.programs.steam.config.nonSteamApps.${l.title}.steamRunId;
         selections = lib.attrNames l.selections;
       };
     };
@@ -266,10 +285,9 @@ in
   config = {
     # Writes the modded games' launch options into Steam's own config. Steam
     # rewrites those files when it exits, so the patcher waits for it to close.
-    programs.steam.config = {
-      enable = true;
-      apps = lib.mkMerge (lib.mapAttrsToList (_: b: b.app) built);
-    };
+    programs.steam.config = lib.mkMerge (
+      [ { enable = true; } ] ++ lib.mapAttrsToList (_: b: b.app) built
+    );
     warnings = lib.concatMap (b: b.warnings) (lib.attrValues built);
     environment.systemPackages = [
       pickCmd
