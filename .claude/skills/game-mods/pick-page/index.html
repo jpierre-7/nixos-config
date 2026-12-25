@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mod picks</title>
+<meta name="claude:search" content="A pick page for choosing mods for a game: picture cards with what each mod changes, a recommended starter set already switched on, optional extras, and Yes, Later or No on every card with a note field. Also known as a mod shortlist or mod picker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Colours come from mods.json's theme; these are the fallbacks. */
+:root{color-scheme:light dark;--lead:#3d4a2f;--accent:#e0a100;--bg:light-dark(#f3f3ee,#171915);--card:light-dark(#fff,#22251f);--ink:light-dark(#1c1f18,#eceee6);--soft:light-dark(#5a6052,#a9af9f);--line:light-dark(#d5d7cc,#3a3e34);--warn:light-dark(#a33a12,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--lead);color:#fff;padding:28px 0 24px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;max-width:68ch}
+section{padding-top:30px}
+h2{font-size:24px;line-height:1.15;margin:0}
+h2+p{margin:4px 0 0;color:var(--soft);max-width:70ch}
+.grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:start}
+article{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+article[data-c=yes]{border-color:var(--accent)}
+article[data-c=no] .pic{filter:grayscale(1);opacity:.45}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#1b1d1a}
+.body{padding:12px 14px 14px;display:grid;gap:10px}
+h3{font-size:18px;line-height:1.2;margin:0}
+.body p{margin:0}
+.facts{font-size:14px;color:var(--soft)}
+.facts b{color:var(--ink);font-weight:500}
+.warn{color:var(--warn);font-size:14px;font-weight:500}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pick button{min-height:44px;border:0;border-inline-start:1px solid var(--line);background:none;color:inherit;font:500 15px Rubik,system-ui,sans-serif;cursor:pointer}
+.pick button:first-child{border:0}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick button[data-v=yes][aria-pressed=true]{background:var(--accent);color:#17150c}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pick button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:15px}
+summary::before{content:"+";width:1.2em}details[open]>summary::before{content:"–"}
+details p{margin:0 0 10px;font-size:15px}
+a{color:inherit}
+textarea{width:100%;min-height:64px;font:16px/1.4 Rubik,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+label{font-size:14px;color:var(--soft)}
+#dropped li{margin-bottom:6px}
+#bar{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:12px 0}
+#bar .in{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+#count{font-weight:700}
+#state{font-size:14px;flex:1 1 220px}
+#bar button{min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:500 15px Rubik,system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="title">Mod picks</h1><p id="intro">Loading the shortlist…</p></div></header>
+<main class="in" id="main"></main>
+<div id="bar"><div class="in"><span id="count"></span><span id="state" role="status">Connecting…</span><button id="copy" type="button">Copy picks</button></div></div>
+<script type="module">
+// Reads mods.json (format: pick-page.md). Picks live in the db as picks/<id> = {choice, note}; no document means the card's starting choice.
+const $ = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const THREE = [["yes", "Yes"], ["later", "Later"], ["no", "No"]];
+const LABEL = { tested: "Tested here", claims: "Claims this patch", predates: "Predates this patch" };
+const els = {}, picks = {}, mods = {};
+const say = t => { document.getElementById("state").textContent = t; };
+const choice = id => picks[id]?.choice ?? mods[id].start;
+let db = null, timers = {}, queue = Promise.resolve(), data;
+
+function save(id, wait = 0) {
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => {
+    delete timers[id];
+    if (!db) return say("Not saved: use Copy picks and paste them in chat");
+    say("Saving…");
+    queue = queue.then(() => db.doc("picks/" + id).set({ choice: choice(id), note: picks[id]?.note ?? "" }))
+      .then(() => say("Saved. Say “done” in chat when you're finished"), () => say("Couldn't save: use Copy picks and paste them in chat"));
+  }, wait);
+}
+function set(id, c, why) {
+  picks[id] = { note: "", ...picks[id], choice: c, why };
+  save(id);
+  if (c === "yes") for (const r of mods[id].requires ?? []) if (mods[r] && choice(r) !== "yes") set(r, "yes", `Switched on because ${mods[id].name} needs it`);
+}
+function warnings(id) {
+  const m = mods[id], out = [];
+  if (choice(id) !== "yes") return out;
+  for (const o in mods) if (o !== id && choice(o) === "yes") {
+    const why = m.conflicts?.[o] ?? mods[o].conflicts?.[id];
+    if (why) out.push(`Clashes with ${mods[o].name}: ${why}`);
+  }
+  for (const r of m.requires ?? []) if (mods[r] && choice(r) !== "yes") out.push(`Needs ${mods[r].name}, which is off`);
+  return out;
+}
+function paint() {
+  let on = 0, later = 0, bad = 0;
+  for (const id in els) {
+    const c = choice(id), w = warnings(id), e = els[id];
+    if (c === "yes") on++; if (c === "later") later++; if (w.length) bad++;
+    e.card.dataset.c = c;
+    e.buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === c));
+    e.warn.textContent = [...w, ...(c === "yes" && picks[id]?.why ? [picks[id].why] : [])].join(". ");
+    e.warn.hidden = !e.warn.textContent;
+    if (document.activeElement !== e.note) e.note.value = picks[id]?.note ?? "";
+  }
+  document.getElementById("count").textContent = `${on} on, ${later} for later` + (bad ? `, ${bad} with a clash` : "");
+}
+function card(m, choices) {
+  const warn = $("p", { className: "warn" });
+  const buttons = choices.map(([v, t]) => { const b = $("button", { type: "button", textContent: t, onclick: () => { set(m.id, v); paint(); } }); b.dataset.v = v; return b; });
+  const pick = $("div", { className: "pick" }, ...buttons); pick.setAttribute("role", "group"); pick.setAttribute("aria-label", m.name);
+  const note = $("textarea", { id: "note-" + m.id, oninput: e => { picks[m.id] = { ...picks[m.id], choice: choice(m.id), note: e.target.value }; save(m.id, 700); } });
+  const link = (u, t) => /^https:\/\//.test(u ?? "") ? $("a", { href: u, textContent: t, target: "_blank", rel: "noopener" }) : null;
+  const links = [link(m.page, "Mod page"), link(m.video, "Video")].filter(Boolean).flatMap((a, i) => i ? [" · ", a] : [a]);
+  const el = $("article", {},
+    m.img ? $("img", { className: "pic", src: m.img, alt: "", loading: "lazy" }) : null,
+    $("div", { className: "body" },
+      $("h3", { textContent: m.name }),
+      $("p", { textContent: m.line }),
+      $("p", { className: "facts" }, $("b", { textContent: m.modes }), ` · ${LABEL[m.label] ?? m.label}${m.labelNote ? ` (${m.labelNote})` : ""}`),
+      m.permanent ? $("p", { className: "warn", textContent: "Permanent: " + m.permanent }) : null,
+      m.caution ? $("p", { className: "warn", textContent: m.caution }) : null,
+      warn, pick,
+      $("details", {}, $("summary", { textContent: "Details and note" }),
+        m.detail ? $("p", { textContent: m.detail }) : null,
+        links.length ? $("p", {}, ...links) : null,
+        $("label", { htmlFor: "note-" + m.id, textContent: "Your note, or why not" }), note)));
+  els[m.id] = { card: el, buttons, warn, note };
+  return el;
+}
+function render() {
+  const t = data.theme ?? {};
+  for (const k of ["lead", "accent"]) if (/^#[0-9a-f]{6}$/i.test(t[k] ?? "")) document.documentElement.style.setProperty("--" + k, t[k]);
+  document.getElementById("title").textContent = data.title;
+  document.getElementById("intro").textContent = data.intro;
+  const main = document.getElementById("main");
+  for (const g of data.groups) for (const m of g.mods) mods[m.id] = m;
+  for (const g of data.groups) main.append($("section", {}, $("h2", { textContent: g.title }), g.note ? $("p", { textContent: g.note }) : null, $("div", { className: "grid" }, ...g.mods.map(m => card(m, g.choices ?? THREE)))));
+  if (data.dropped?.length) main.append($("section", { id: "dropped" }, $("details", {}, $("summary", { textContent: `${data.dropped.length} dropped, and why` }), $("ul", {}, ...data.dropped.map(d => $("li", {}, $("b", { textContent: d.name }), ": " + d.why))))));
+  paint();
+}
+document.getElementById("copy").onclick = async () => {
+  const text = Object.values(mods).map(m => `${choice(m.id)}: ${m.name} (${m.id})${picks[m.id]?.note ? " | " + picks[m.id].note : ""}`).join("\n");
+  try { await navigator.clipboard.writeText(text); say("Copied. Paste it in chat"); } catch { say("Copy was blocked: say your picks in chat"); }
+};
+async function start(d) {
+  try { data = await (await fetch("mods.json")).json(); } catch { document.getElementById("intro").textContent = "The shortlist didn't load. Reload the page."; return; }
+  Object.assign(picks, d?.picks ?? {});
+  render();
+  db = await window.claude?.use?.("db") ?? null;
+  if (!db) return say("Picks can't be saved here: use Copy picks and paste them in chat");
+  const slow = setTimeout(() => say("Still loading your saved picks…"), 10000);
+  db.collection("picks").onSnapshot(snap => {
+    clearTimeout(slow);
+    for (const s of snap.docs) if (mods[s.id] && !timers[s.id]) { const v = s.data(); picks[s.id] = { ...picks[s.id], choice: v.choice, note: v.note ?? "" }; }
+    paint();
+    say("Picks save as you go. Say “done” in chat when you're finished");
+  }, () => { clearTimeout(slow); say("Saved picks didn't load: use Copy picks and paste them in chat"); });
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ picks: JSON.parse(JSON.stringify(picks)) }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+</script>
+</body>
+</html>

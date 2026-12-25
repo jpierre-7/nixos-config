@@ -28,7 +28,7 @@ full system with one `nixos-install` (or `nixos-rebuild switch`).
 ```
 flake.nix               inputs, the two hosts, checks, formatter
 overlays/default.nix    the only packages not taken from stable nixpkgs
-pkgs/                   local derivations (librepods, lan-clip, Vencord with userplugins, backlog)
+pkgs/                   local derivations (librepods, lan-clip, Vencord with userplugins, backlog, mod)
 hosts/<host>/           default.nix (hostname-specific bits, stateVersion)
                         hardware-configuration.nix (generated on the machine)
                         niri-outputs.kdl (desktop only: monitor layout)
@@ -1442,6 +1442,57 @@ reinstall:
 |------|---------|-----|
 | Marvel Rivals (desktop) | Only the left half of the ultrawide takes clicks. xwayland-satellite tells X11 apps DP-3 is 2560 wide, not 5120, so Wine sizes the game's screen to half the monitor. | Launch Options: `PROTON_ENABLE_WAYLAND=1 %command%` (Proton 10 or newer), so the game skips XWayland. Then set Display → Resolution to 5120×1440 in the game, because it keeps the old size it saved. |
 | Hellblade II (desktop) | The game draws a 16:9 picture in the middle of the ultrawide, with black bars at both sides. Same cause as Marvel Rivals: through XWayland it thinks the screen is 2560×1440. The game supports 32:9 itself, so it needs no mod. | Launch Options: `PROTON_ENABLE_WAYLAND=1 %command%`. Then set the resolution to 5120×1440 in the game's settings, because it keeps the 2560×1440 it saved. |
+
+### Steam game mods
+
+The desktop can start a Steam game with mods over an untouched install
+(`modules/nixos/steam-mods/`). Sons of the Forest is the only game so far. Its
+mods are a list in `sons-of-the-forest.nix`, and the launcher (`Mod+Space`)
+has these entries:
+
+| Entry | What starts |
+|---|---|
+| Sons of the Forest (mods: host) | hosting friends who have the same mods; Steam's Play button does the same |
+| Sons of the Forest (mods: friends) | joining a friend who hosts with these mods |
+| Sons of the Forest (mods: online) | joining a world without mods: only mods that need nothing from others |
+| Sons of the Forest (mods: solo) | playing alone, with the 3D printer mod |
+| Sons of the Forest (vanilla) | no mods |
+| Sons of the Forest: mod keys | the cheat sheet, floating over the game |
+
+After a game update the game starts **without mods** and says so in a
+notification, until the list's `build` is raised. The reason for each launch is in
+`~/.local/share/mods/overlay/<game>/launch.log`. Each entry
+has **its own saves**, copied once from the normal ones at its first start, and
+Steam Cloud doesn't sync the modded ones. Mod settings, saves and game config are backed up daily to
+`~/.local/share/mods/backup/` (`mods-backup.timer`, the last 14), on the same
+disk.
+
+To add a mod, run `/game-mods` in Claude Code in this repo, or by hand:
+
+1. `mod fetch <download URL>` prints a Nix entry.
+2. Paste it into the list, and add `side`, `type` and `requires`
+   ([format](modules/nixos/steam-mods/README.md)).
+3. Rebuild, then start the game.
+
+`mod` with no arguments lists the other commands (`search`, `info`, `outdated`).
+Files it fetches are kept in `~/.local/share/mods/archive/`, so a mod still
+builds after its page is gone.
+
+Launch options for a game in the list are written by
+[steam-config-nix](https://github.com/different-name/steam-config-nix) and
+overwrite any set by hand; other games keep theirs. It writes them only while
+Steam is closed, so after a rebuild quit Steam once.
+
+There is no Nexus Mods API key, so download Nexus files in the browser and run
+`mod fetch <file> --from <page>`. The six `.cfg` entries in
+the list are small local files with no URL, so on a fresh install copy
+`~/.local/share/mods/archive/` over and run `mod restore` before the first
+rebuild (with no `mod` yet: `nix-store --add-fixed sha256 <file>` on each). To
+add a key later: encrypt it as `nexus-api-key.age`
+([SECURITY.md](SECURITY.md)), and declare `age.secrets.nexus-api-key` with
+`owner = "john"` in `modules/nixos/secrets.nix`; `mod` already looks for it.
+
+Adapted from [HefKer/nixos-config](https://github.com/HefKer/nixos-config#mod-deploy).
 
 ### Lutris
 

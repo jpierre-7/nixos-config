@@ -272,6 +272,18 @@ window-rule {
     default-window-height { fixed 490; }
 }
 
+// A modded game's cheat sheet (modules/nixos/steam-mods/), floating over the
+// game. 1000 px holds its 80 columns. Focused explicitly: niri otherwise keeps
+// focus on a fullscreen game, which hides every floating window.
+window-rule {
+    match app-id=r#"^mods-keys$"#
+    open-floating true
+    open-focused true
+    default-column-width { fixed 1000; }
+    default-window-height { proportion 0.85; }
+    max-height 920
+}
+
 // The idle screensaver's WezTerms (modules/home/screensaver.nix), one per
 // monitor. Fullscreen draws over the bar.
 window-rule {
