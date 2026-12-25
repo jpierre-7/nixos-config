@@ -74,9 +74,15 @@ if [ -n "$paused" ] && [ "$ignore" != ignore-build ]; then
 fi
 
 # Update guard: a build the mod list wasn't verified on launches vanilla.
-installed=$(grep -oP '"buildid"\s+"\K[0-9]+' "$(get .library)/appmanifest_$(get .appId).acf" 2>/dev/null || echo unknown)
+# Steam keeps no buildid for a non-Steam game, so there the build is its .exe's sha256.
+exe=$(get '.exe // empty')
+if [ -n "$exe" ]; then
+  installed=$(sha256sum <"$install/$exe" | cut -d' ' -f1) || installed=unknown
+else
+  installed=$(grep -oP '"buildid"\s+"\K[0-9]+' "$(get .library)/appmanifest_$(get .appId).acf" 2>/dev/null || echo unknown)
+fi
 if [ "$installed" != "$build" ] && [ "$ignore" != ignore-build ]; then
-  notify "Build $installed isn't the verified $build: launching vanilla. Mods anyway: mods-pick $game $sel --ignore-build. Re-check the list with the game-mods skill."
+  notify "Build ${installed:0:12} isn't the verified ${build:0:12}: launching vanilla. Mods anyway: mods-pick $game $sel --ignore-build. Re-check the list with the game-mods skill."
   vanilla "build $installed, verified $build" "$@"
 fi
 
