@@ -83,6 +83,13 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Writes per-game Steam launch options, for modules/nixos/steam-mods/. It
+    # edits Steam's own config files, so it stays on a reviewed commit: read the
+    # diff before moving the rev.
+    steam-config-nix = {
+      url = "github:different-name/steam-config-nix/64ed84993738d84cf10dfe6011bc85177414ac2d";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # The pre-commit hook that nix develop installs.
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
@@ -483,6 +490,9 @@
           python3 ${./config/qutebrowser/bookmarksync.py}
           touch $out
         '';
+
+        # modules/nixos/steam-mods/: which mods a selection deploys, and that a bad list fails.
+        steam-mods = pkgs.callPackage ./modules/nixos/steam-mods/tests.nix { };
 
         # pkgs/repeat/: a replay's argv comes back exactly, with no shell in between.
         repeat = pkgs.callPackage ./pkgs/repeat/tests.nix { };

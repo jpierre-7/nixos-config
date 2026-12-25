@@ -11,6 +11,8 @@
     ../../modules/nixos/snapmaker-orca.nix
     # Game streaming to the laptop.
     ./sunshine.nix
+    # Steam game mods. Desktop only: the laptop streams its games from here.
+    ../../modules/nixos/steam-mods
   ];
 
   # Niri's config.kdl ends with `include optional=true "host.kdl"`; this fills it
