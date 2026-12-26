@@ -8,8 +8,10 @@
 # - idle timeout: unmounts after 10 idle minutes, so the drive is usually
 #   unmounted by the time the enclosure is pulled.
 # - x-gvfs-show: GVfs hides mounts outside /media and /run/media, so without
-#   it Nautilus never lists them. x-gvfs-name is the sidebar label (%20 for a
-#   space). Clicking an unmounted one mounts it through udisks.
+#   it the GTK file chooser never lists them. x-gvfs-name is its sidebar
+#   label (%20 for a space). Dolphin ignores both: it lists the partitions
+#   under Devices by their ext4 label, from udisks. Clicking an unmounted one
+#   mounts it through udisks.
 # A new drive's root is owned by root; `sudo chown john:users /mnt/<label>`
 # once, and the owner is stored on the drive (README, "External SSDs").
 let

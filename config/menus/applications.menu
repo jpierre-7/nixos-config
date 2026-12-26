@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN" "http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
+<!-- Minimal XDG menu for KDE's app cache (kbuildsycoca6). Linked by
+     modules/home/dolphin.nix: without an applications.menu, Dolphin's
+     "Open With" list is empty outside Plasma. -->
+<Menu>
+  <Name>Applications</Name>
+  <DefaultAppDirs/>
+  <DefaultDirectoryDirs/>
+  <DefaultMergeDirs/>
+  <Include>
+    <All/>
+  </Include>
+</Menu>

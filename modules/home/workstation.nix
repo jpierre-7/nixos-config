@@ -8,6 +8,7 @@
     ./bind-palette.nix
     ./claude.nix
     ./dev.nix
+    ./dolphin.nix
     ./game-focus-watcher.nix
     ./herdr.nix
     ./kanata-keymap.nix

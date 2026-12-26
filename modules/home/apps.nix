@@ -42,9 +42,6 @@ in
     # reverse-path filtering, which the VPN's return traffic needs.
     proton-vpn
 
-    # File manager; niri floats it (config.kdl). Trash and mounts need gvfs (desktop.nix).
-    nautilus
-
     vscode
     zed-editor
 

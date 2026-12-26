@@ -243,6 +243,15 @@ in
           output_path = "$XDG_CONFIG_HOME/btop/themes/noctalia.theme";
           post_hook = "${pkgs.procps}/bin/pkill -USR2 -x btop || true";
         };
+        # Dolphin's colors, selected as "noctalia" in kdeglobals (dolphin.nix).
+        # The post action merges the scheme into kdeglobals, a writable file
+        # Home Manager doesn't own, where KDE widgets that skip the app palette
+        # read their colors, and tells open KDE apps to reload.
+        kcolorscheme = {
+          input_path = "${pkgs.noctalia}/share/noctalia/assets/templates/kde/kcolorscheme.colors";
+          output_path = "$XDG_DATA_HOME/color-schemes/noctalia.colors";
+          post_action = "kde-color-scheme";
+        };
         # Colors for the fuzzel box backlog types its line in (pkgs/backlog/),
         # which copies them into the config it hands fuzzel. Only the template:
         # the community apply.sh edits fuzzel.ini in place.
