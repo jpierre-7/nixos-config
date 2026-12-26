@@ -30,10 +30,12 @@ in
   #   Breeze from the system's dark setting, and neither is installed, so it
   #   came up in Qt's default palette. This selects Noctalia's scheme
   #   (~/.local/share/color-schemes/noctalia.colors) instead.
-  # - General/TerminalApplication: "Open Terminal" (F4) looks for Konsole,
-  #   which isn't installed. It starts the terminal in the open folder.
+  # - General/TerminalApplication: "Open Terminal" (Shift+F4) looks for
+  #   Konsole, which isn't installed. Dolphin starts the terminal in the open
+  #   folder, but a bare `wezterm` goes to ~ anyway, hence `--cwd .`. Plain F4
+  #   is Dolphin's built-in terminal panel, which only works with Konsole.
   home.activation.kdeglobals = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${kwriteconfig} --file kdeglobals --group UiSettings --key ColorScheme noctalia
-    run ${kwriteconfig} --file kdeglobals --group General --key TerminalApplication wezterm
+    run ${kwriteconfig} --file kdeglobals --group General --key TerminalApplication "wezterm start --cwd ."
   '';
 }
