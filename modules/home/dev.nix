@@ -2,9 +2,13 @@
 {
   programs.git = {
     enable = true;
-    settings.user = {
-      name = "John Pierre";
-      email = "196862652+jpierre-7@users.noreply.github.com";
+    settings = {
+      user = {
+        name = "John Pierre";
+        email = "196862652+jpierre-7@users.noreply.github.com";
+      };
+      # GitHub deletes a PR's branch on merge; drop the stale origin/<name> too.
+      fetch.prune = true;
     };
   };
   programs.gh.enable = true;
