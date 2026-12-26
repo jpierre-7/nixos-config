@@ -381,7 +381,7 @@
       playthrough = [ "friends" ];
       to = "UserData";
     };
-    # New menus, 3D map and minimap, with markers the group shares.
+    # New menus, 3D map and minimap. Solo only: a host sends its map packets to every guest, and one in the group can't install mods.
     modern-ui = {
       name = "modern-ui-2.1.0.zip";
       hash = "sha256-ky8sgf5jmHzYk7e4/G4JmngAc7wAr3oXhm+us8ZR+xs=";
@@ -390,6 +390,7 @@
       side = "shared";
       type = "qol";
       requires = [ "redloader" ];
+      playthrough = [ "solo" ];
     };
     # The repair tool fixes blueprint-book structures too; counts only for the hits of the player whose machine runs the world.
     prefab-repair = {
