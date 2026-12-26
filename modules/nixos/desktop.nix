@@ -10,9 +10,9 @@
 
   # Polkit authentication agent. The niri module runs polkitd but no agent,
   # so GUI actions that need the admin password failed with no prompt; e.g.
-  # Nautilus showed "Operation was cancelled" when mounting the external SSDs
-  # through udisks (external-drives.nix). Runs as a user service under
-  # graphical-session.target.
+  # the file manager showed "Operation was cancelled" when mounting the
+  # external SSDs through udisks (external-drives.nix). Runs as a user
+  # service under graphical-session.target.
   security.soteria.enable = true;
 
   environment.systemPackages = with pkgs; [
@@ -38,7 +38,9 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
 
-  # Trash, removable drives and network locations in Nautilus.
+  # Trash, removable drives and network locations in GTK apps and the GTK
+  # file chooser the portal opens. It also turns on udisks, which Dolphin
+  # (modules/home/dolphin.nix) lists and mounts drives through.
   services.gvfs.enable = true;
 
   # Mesa OpenGL/Vulkan for AMD and Intel GPUs. Steam (steam.nix) adds the

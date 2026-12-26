@@ -107,6 +107,7 @@ machine (see above):
 | `~/.claude/themes/noctalia.json` | community `claude-code` | Claude Code (`"theme": "custom:noctalia"` in `config/claude/settings.json`), on change |
 | `~/.cache/noctalia/claude-statusline-colors.sh` | `config/claude/statusline-colors.sh` | `statusline.sh`, on its next update |
 | `~/.cache/noctalia/screensaver-colors.sh` | `config/screensaver/colors.sh` | The [idle screensaver](#idle-screensaver), when it starts |
+| `~/.local/share/color-schemes/noctalia.colors` | Noctalia's KColorScheme template | Dolphin (`ColorScheme=noctalia` in `kdeglobals`, set by `dolphin.nix`), when it starts; the colors are also merged into `kdeglobals` |
 
 herdr uses its built-in `terminal` theme, which draws with WezTerm's colors,
 so it follows along without a template. Its
@@ -1339,8 +1340,9 @@ either host, `modules/nixos/external-drives.nix` mounts them by label:
 
 Nothing mounts when you plug the enclosure in. A drive mounts the first time
 something opens its folder (`ls /mnt/tforce`, a file manager, a copy). It
-unmounts after 10 idle minutes. Nautilus lists them in its sidebar as
-"Samsung SSD" and "T-FORCE SSD" while the enclosure is plugged in. Without
+unmounts after 10 idle minutes. Dolphin lists them under Devices by their
+labels (`samsung`, `tforce`) while the enclosure is plugged in; the GTK file
+chooser calls them "Samsung SSD" and "T-FORCE SSD". Without
 the enclosure, the host boots normally. Opening an empty mount point fails
 after 5 seconds.
 
@@ -1357,7 +1359,7 @@ Before you unplug, close anything using the drives, then run
 for a drive that idled out; that's fine.)
 
 If the enclosure is pulled while a drive is mounted, systemd stops
-automounting it until reboot. Clicking the drive in Nautilus still mounts it,
+automounting it until reboot. Clicking the drive in Dolphin still mounts it,
 after a password prompt (Soteria, the polkit agent in
 `modules/nixos/desktop.nix`). To get the automount back without a reboot:
 
