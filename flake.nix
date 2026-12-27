@@ -294,6 +294,11 @@
               expect block 'sh -c "bash -c '"'"'git push --force'"'"'"'
               expect block 'echo "$(git reset --hard)"'
               expect block 'xargs git branch -D'
+              expect block 'git branch -d topic --force'
+              expect block 'git branch --force topic -d'
+              # -f and -d inside a branch name aren't flags.
+              expect allow 'git branch -d cyberpunk-fsr4'
+              expect allow 'git branch -f my-dev main'
               expect block 'ssh host git push --force'
               expect block 'echo "git reset --hard" | bash'
               expect block 'git rebase -x "git push --force" main'
