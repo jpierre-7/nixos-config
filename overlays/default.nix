@@ -94,6 +94,7 @@ in
     kanata # 1.12 adds defhands and tap-hold-opposite-hand, which the home-row mods use
     antigravity-cli # not packaged on stable
     tailscale # the admin console flags stable's 1.98 as out of date; clients should track releases
+    proton-ge-bin # stable's 11-1 lacks the driver answers FSR 4.1.1 needs on the RX 9070 XT, so games fall back to FSR 3
     proton-vpn # stable's 4.15 is refused: "This version of the app is no longer supported"
     qutebrowser # stable's QtWebEngine 6.11.2 aborts the whole browser when a page sets `cursor: cell` (spreadsheets)
     ;
