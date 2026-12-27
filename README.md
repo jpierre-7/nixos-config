@@ -1502,6 +1502,11 @@ add a key later: encrypt it as `nexus-api-key.age`
 
 Adapted from [HefKer/nixos-config](https://github.com/HefKer/nixos-config#mod-deploy).
 
+**Deadlock** is separate: its mods come from the Deadlock Mod Manager app (desktop
+only, `hosts/desktop/default.nix`). The app downloads them from GameBanana and
+writes them into the game's own folder, so they aren't pinned here and a reinstall
+doesn't bring them back.
+
 ### Lutris
 
 Lutris (`programs.lutris`, `modules/home/apps.nix`) is the library for
@@ -1832,6 +1837,7 @@ Everything comes from stable except these, pulled from `nixpkgs-unstable` in
 | `hunk` | Not packaged on stable |
 | `lan-mouse` | 0.11 adds DTLS encryption and wlroots modifier emulation; stable has 0.10 |
 | `kanata` | 1.12 adds `defhands` and opposite-hand tap-hold, which the home-row mods need |
+| `deadlock-mod-manager-cef` | Stable has only 1.0.0. The Chromium (`-cef`) build is the one upstream ships |
 | `claude-code` | Ships several times a week; stable is months behind. Built against stable's `alsa-lib`, which its wrapper puts on `LD_LIBRARY_PATH` |
 | `antigravity-cli` | Not packaged on stable |
 | `tailscale` | Stable sits on 1.98, which the admin console flags as out of date |
