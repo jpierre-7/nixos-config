@@ -37,7 +37,12 @@
   # alsa-scarlett-gui is the Linux stand-in for Focusrite Control: 48V phantom
   # power, Air, Inst, and turning off MSD mode, which otherwise shows a "Scarlett
   # Welcome Disk" USB drive and hides some controls. The laptop never has it.
-  home-manager.users.john.home.packages = [ pkgs.alsa-scarlett-gui ];
+  home-manager.users.john.home.packages = [
+    pkgs.alsa-scarlett-gui
+    # Deadlock's mods, instead of a list in modules/nixos/steam-mods: the app
+    # downloads them and writes them into the game folder itself.
+    pkgs.deadlock-mod-manager-cef
+  ];
 
   # Wooting 60HE (vendor 31e3). Installs Wootility and the udev rules that give
   # the logged-in user access to the keyboard, which Wootility needs to read and
