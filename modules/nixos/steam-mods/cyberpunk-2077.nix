@@ -11,6 +11,8 @@
     compatTool = "GE-Proton";
     # Without Wine's Wayland driver the game sees half the ultrawide (README, "Ultrawide fixes").
     env.PROTON_ENABLE_WAYLAND = 1;
+    # GE-Proton leaves FSR 4 off, and out of the game's menu, until asked. Needs 11-2 or later (overlays/default.nix).
+    env.PROTON_FSR4_UPGRADE = 1;
     # RED4ext starts as a proxy winmm.dll, which Wine would take from its builtins.
     dllOverrides.winmm = "n,b";
   };
